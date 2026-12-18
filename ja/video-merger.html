@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-sA2DbhGFHU3lWrPvaPbSqvFfSc6X9Ficwag6QODa3M8=&#x27; &#x27;sha256-blBKoGg6yaozB8ugm4q4hrXHQl6jz0G6hwclDJPaDoY=&#x27; &#x27;sha256-tI/TtRfIdp/ug++8yoUHXLtFFGInqE4HmFpO1bFJbd0=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>動画結合 — 複数の動画を順番につなげる（無料） | ClipFeather</title>
+<meta name="description" content="複数の動画を好きな順番でつなげ、1本の MP4・WebM として保存します。クリップ順の変更、異なる解像度の調整、サーバー送信なしでブラウザ内処理。">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/ja/video-merger.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/video-merger.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/video-merger.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/video-merger.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/video-merger.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="動画結合 — 複数の動画を順番につなげる（無料） | ClipFeather">
+<meta property="og:description" content="複数の動画を好きな順番でつなげ、1本の MP4・WebM として保存します。クリップ順の変更、異なる解像度の調整、サーバー送信なしでブラウザ内処理。">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/ja/video-merger.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 動画・ショートツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="動画結合 — 複数の動画を順番につなげる（無料） | ClipFeather">
+<meta name="twitter:description" content="複数の動画を好きな順番でつなげ、1本の MP4・WebM として保存します。クリップ順の変更、異なる解像度の調整、サーバー送信なしでブラウザ内処理。">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "複数の動画を順番につなげるには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "複数の動画をまとめて追加し、一覧の ↑↓ ボタンで順番を決めて「動画を結合する」を押します。一覧の順番がそのまま結果の順番になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "サイズの違う動画はどう結合されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最初の動画の解像度に合わせ、残りのクリップは「収める（レターボックス）」なら余白付きで、「いっぱいに（クロップ）」なら切り抜いて表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "音声もつながりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。各クリップの音声が映像とともに順番につながります。音声のないクリップは無音の区間として続きます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "結合にはどれくらいかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "実時間で描き直すため、合わせた動画の合計の長さと同じくらい時間がかかります。長い動画はメモリに余裕のある PC で処理してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "結果は何形式で保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ブラウザが MP4 保存に対応していれば MP4、非対応なら WebM で保存されます。最初のクリップ名に「-merged」が付きます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClipFeather 動画結合",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript, HTML5 video and MediaRecorder",
+  "url": "https://doowoki1.github.io/clip-feather/ja/video-merger.html",
+  "description": "複数の動画を好きな順番でつなげ、1本の MP4・WebM として保存します。クリップ順の変更、異なる解像度の調整、サーバー送信なしでブラウザ内処理。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "動画結合",
+      "item": "https://doowoki1.github.io/clip-feather/ja/video-merger.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード 0%・動画は端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">登録不要・無料・透かしなし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">動画ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">動画ツール</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">ショートスタジオ</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">動画トリミング</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 ショート変換</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">動画の無音カット</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">動画圧縮</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">動画 → GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">字幕を焼き込む</span></a><a href="video-merger.html" aria-current="page"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">動画結合</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../video-merger.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/video-merger.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="video-merger.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>動画結合</span></p>
+    <h1>動画結合 — 複数クリップを順番に</h1>
+    <p class="lead">複数の動画をまとめて追加し、上下ボタンで順番を決めて1本につなげます。サイズが違うクリップは最初の動画に合わせ、レターボックスまたはクロップで表示します。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>結合設定</h2>  <div class="field"><span class="field-label">画面の合わせ方</span><div class="chips chips-2" id="fit-chips"><button type="button" class="chip" data-fit="contain" aria-pressed="true">収める（レターボックス）</button><button type="button" class="chip" data-fit="crop" aria-pressed="false">いっぱいに（クロップ）</button></div></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>動画を結合する</button></div><p class="note format-note" id="format-note"></p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="つなげる動画をドラッグ＆ドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>つなげる動画をドラッグ＆ドロップ</strong>
+    <span class="hint">MP4・WebM・MOV — 複数まとめて選択できます</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv" multiple aria-label="つなげる動画をドラッグ＆ドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>つなげる動画</h2><span class="list-total">合計時間 <b id="total-dur">-</b> · クリップ <b id="file-count">0</b></span></div>
+  <div class="rows" id="list-rows"></div>
+</section>
+<p class="wave-hint" id="merger-hint">動画を2本以上追加すると、順番につなげます。</p>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <video class="video-preview" id="result-video" controls playsinline preload="metadata" aria-label="結果の動画プレビュー" hidden></video>
+
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">次のツールへそのまま送る<small>再アップロードなしで続けて編集</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="shorts-studio.html" data-target="shorts-studio">ショートスタジオ</a><a class="handoff-chip" href="video-trimmer.html" data-target="video-trimmer">動画トリミング</a><a class="handoff-chip" href="video-resizer.html" data-target="video-resizer">9:16 ショート変換</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">動画の無音カット</a><a class="handoff-chip" href="compress-video.html" data-target="compress-video">動画圧縮</a><a class="handoff-chip" href="video-to-gif.html" data-target="video-to-gif">動画 → GIF</a><a class="handoff-chip" href="add-subtitles.html" data-target="add-subtitles">字幕を焼き込む</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>つなげる動画を複数まとめてドラッグ＆ドロップまたは選択します。</li><li>一覧の上下ボタンで順番を変え、不要なクリップは削除します。</li><li>「動画を結合する」を押すと、順番につないだ動画が保存されます。</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>人気の作業組み合わせ</h2><p>よく続けて行う作業をまとめて開けます。</p></div>
+    <div class="combo-grid"><a class="combo-card" href="shorts-studio.html"><strong>ショート作成 → 字幕を調整</strong><span>9:16 クロップとフック見出しを付けてから、字幕ツールで文言を整えます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="video-resizer.html"><strong>横動画 → 9:16 ショート</strong><span>16:9 動画をクロップまたはぼかし余白で縦画面に合わせます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="remove-silence.html"><strong>無音をカットしてから圧縮</strong><span>無音区間を除いて長さを短縮し、圧縮ツールで容量を下げます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="video-to-gif.html"><strong>ハイライトを GIF に</strong><span>先にトリミングで区間を決め、GIF ツールで3秒前後のアニメ GIF を作ります。</span><span class="combo-go">ツールを開く →</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問 — 動画結合</h2>
+<div class="faq">
+<details open><summary>複数の動画を順番につなげるには？</summary><p>複数の動画をまとめて追加し、一覧の ↑↓ ボタンで順番を決めて「動画を結合する」を押します。一覧の順番がそのまま結果の順番になります。</p></details>
+<details><summary>サイズの違う動画はどう結合されますか？</summary><p>最初の動画の解像度に合わせ、残りのクリップは「収める（レターボックス）」なら余白付きで、「いっぱいに（クロップ）」なら切り抜いて表示します。</p></details>
+<details><summary>音声もつながりますか？</summary><p>はい。各クリップの音声が映像とともに順番につながります。音声のないクリップは無音の区間として続きます。</p></details>
+<details><summary>結合にはどれくらいかかりますか？</summary><p>実時間で描き直すため、合わせた動画の合計の長さと同じくらい時間がかかります。長い動画はメモリに余裕のある PC で処理してください。</p></details>
+<details><summary>結果は何形式で保存されますか？</summary><p>ブラウザが MP4 保存に対応していれば MP4、非対応なら WebM で保存されます。最初のクリップ名に「-merged」が付きます。</p></details>
+</div>
+</section>
+<section class="sister" aria-label="姉妹サイト">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。ClipFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div><a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>MP3Feather — 無料の音声ツール14種</h2><p>MP3 カット・変換・結合・圧縮・無音除去・エフェクト・タグ編集・10バンドEQまで14種。動画から取り出した音声もブラウザ内ですぐ整えられます。</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/ja/" target="_blank" rel="noopener noreferrer">MP3Feather を開く ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a><p>ブラウザだけで動く無料の動画・ショートツール8種。登録も透かしもサーバー送信もありません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">動画ツール</p><nav class="foot-links" aria-label="動画ツール"><a href="shorts-studio.html">ショートスタジオ</a><a href="video-trimmer.html">動画トリミング</a><a href="video-resizer.html">9:16 ショート変換</a><a href="remove-silence.html">動画の無音カット</a><a href="compress-video.html">動画圧縮</a><a href="video-to-gif.html">動画 → GIF</a><a href="add-subtitles.html">字幕を焼き込む</a><a href="video-merger.html">動画結合</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../video-merger.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/video-merger.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="video-merger.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/video-merger.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

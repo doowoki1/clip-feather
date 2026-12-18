@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-e1oHO0FgBXR4F3Mu0MSOFW2EkrtXLGXQuQIp96jPAps=&#x27; &#x27;sha256-9E6LdCJ3BiJH+b1fsyOKYMEyJ2G7W1o9x9ycn9VfFms=&#x27; &#x27;sha256-E8wHAw5+XBW5FTemf2Ol0m5u2oRupdEeBiBLbuEBBYo=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>字幕を焼き込む — SRT・テキスト字幕（9:16 セーフゾーン、無料） | ClipFeather</title>
+<meta name="description" content="SRT の内容や1行ずつのテキストを動画に字幕として焼き込みます。9:16 セーフゾーン位置、半透明ボックス・縁取り・アクセントバー、文字サイズ調整 — ブラウザ内で無料処理。">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/ja/add-subtitles.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/add-subtitles.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/add-subtitles.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/add-subtitles.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/add-subtitles.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="字幕を焼き込む — SRT・テキスト字幕（9:16 セーフゾーン、無料） | ClipFeather">
+<meta property="og:description" content="SRT の内容や1行ずつのテキストを動画に字幕として焼き込みます。9:16 セーフゾーン位置、半透明ボックス・縁取り・アクセントバー、文字サイズ調整 — ブラウザ内で無料処理。">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/ja/add-subtitles.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 動画・ショートツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="字幕を焼き込む — SRT・テキスト字幕（9:16 セーフゾーン、無料） | ClipFeather">
+<meta name="twitter:description" content="SRT の内容や1行ずつのテキストを動画に字幕として焼き込みます。9:16 セーフゾーン位置、半透明ボックス・縁取り・アクセントバー、文字サイズ調整 — ブラウザ内で無料処理。">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "SRT 字幕ファイルはどう入れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SRT ファイルをテキストエディタで開いてすべてコピーし、字幕欄に貼り付けます。タイムコード（-->）があればその時点に合わせて表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SRT なしでテキストだけでも入れられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。1行に1文ずつ書くと、動画の長さを行数で分けて均等に表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9:16 セーフゾーンの位置はどう選びますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "字幕の位置で下・中央・上を選びます。下はショートの UI ボタンに隠れない下側の安全領域に配置されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "字幕のスタイルには何がありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "半透明ボックス、縁取り、アクセントバーの3種類で、文字サイズを小・中・大に調整できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "字幕が長い場合はどう表示されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "画面幅に合わせて自動で改行し、最大4行まで表示します。短く分けた方が見やすくなります。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClipFeather 字幕を焼き込む",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript, HTML5 video and MediaRecorder",
+  "url": "https://doowoki1.github.io/clip-feather/ja/add-subtitles.html",
+  "description": "SRT の内容や1行ずつのテキストを動画に字幕として焼き込みます。9:16 セーフゾーン位置、半透明ボックス・縁取り・アクセントバー、文字サイズ調整 — ブラウザ内で無料処理。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "字幕を焼き込む",
+      "item": "https://doowoki1.github.io/clip-feather/ja/add-subtitles.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード 0%・動画は端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">登録不要・無料・透かしなし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">動画ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">動画ツール</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">ショートスタジオ</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">動画トリミング</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 ショート変換</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">動画の無音カット</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">動画圧縮</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">動画 → GIF</span></a><a href="add-subtitles.html" aria-current="page"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">字幕を焼き込む</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">動画結合</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../add-subtitles.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/add-subtitles.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="add-subtitles.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>字幕を焼き込む</span></p>
+    <h1>字幕を焼き込む — SRT とテキストをセーフゾーンに</h1>
+    <p class="lead">SRT ファイルの内容を貼り付けるか、1行に1文ずつ入力すると動画に字幕が焼き込まれます。9:16 縦画面の下・中央・上のセーフゾーンと、半透明ボックス・縁取り・アクセントバーのスタイルを選べます。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>字幕の設定</h2>  <div class="field"><label class="field-label" for="subs-input">字幕（SRT または1行ずつ）</label><textarea class="textarea" id="subs-input" rows="4" placeholder="SRT の内容を貼り付けるか、
+1行に1文ずつ書いてください。
+例）1つ目の文
+2つ目の文"></textarea></div>
+  <div class="field"><span class="field-label">字幕の位置（セーフゾーン）</span><div class="chips chips-3" id="pos-chips"><button type="button" class="chip" data-pos="bottom" aria-pressed="true">下</button><button type="button" class="chip" data-pos="middle" aria-pressed="false">中央</button><button type="button" class="chip" data-pos="top" aria-pressed="false">上</button></div></div>
+  <div class="field"><span class="field-label">背景スタイル</span><div class="chips chips-3" id="style-chips"><button type="button" class="chip" data-style="box" aria-pressed="true">半透明ボックス</button><button type="button" class="chip" data-style="outline" aria-pressed="false">縁取り</button><button type="button" class="chip" data-style="bar" aria-pressed="false">アクセントバー</button></div></div>
+  <div class="field"><label class="field-label" for="font-size">文字サイズ</label><select class="select" id="font-size"><option value="s">小</option><option value="m" selected>中</option><option value="l">大</option></select></div>
+  <div class="field"><label class="field-label" for="sub-aspect">出力比率</label><select class="select" id="sub-aspect"><option value="9x16" selected>9:16 縦（ショート）</option><option value="1x1">1:1 正方形</option><option value="orig">元の比率</option></select></div>
+  <div class="field"><span class="field-label">画面の埋め方</span><div class="chips chips-2" id="fill-chips"><button type="button" class="chip" data-fill="crop" aria-pressed="true">中央クロップ</button><button type="button" class="chip" data-fill="blur" aria-pressed="false">ぼかし背景</button></div></div>
+  <div class="field"><div class="summary" id="subs-summary">上に字幕を入力すると、キュー数がここに表示されます。</div></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>字幕を焼き込む</button></div><p class="note">SRT はタイムコードがある場合その時点に、テキストだけなら動画の長さに合わせて均等に表示されます。</p><p class="note format-note" id="format-note"></p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="字幕を焼き込む動画をドラッグ＆ドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>字幕を焼き込む動画をドラッグ＆ドロップ</strong>
+    <span class="hint">MP4・WebM・MOV — SRT は右の欄に貼り付け</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv,text/plain,.srt" aria-label="字幕を焼き込む動画をドラッグ＆ドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div><span class="editor-meta" id="editor-meta">-</span></div>
+  <div class="stage-wrap"><canvas id="preview-canvas" class="preview-canvas"></canvas></div>
+  <div class="stage-bar"><button class="btn btn-ghost btn-sm" id="preview-toggle" type="button">▶ プレビュー再生</button><span class="stage-time" id="stage-time">00:00 / 00:00</span></div>
+  <video id="src-video" playsinline hidden></video>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <video class="video-preview" id="result-video" controls playsinline preload="metadata" aria-label="結果の動画プレビュー" hidden></video>
+
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">次のツールへそのまま送る<small>再アップロードなしで続けて編集</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="shorts-studio.html" data-target="shorts-studio">ショートスタジオ</a><a class="handoff-chip" href="video-trimmer.html" data-target="video-trimmer">動画トリミング</a><a class="handoff-chip" href="video-resizer.html" data-target="video-resizer">9:16 ショート変換</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">動画の無音カット</a><a class="handoff-chip" href="compress-video.html" data-target="compress-video">動画圧縮</a><a class="handoff-chip" href="video-to-gif.html" data-target="video-to-gif">動画 → GIF</a><a class="handoff-chip" href="video-merger.html" data-target="video-merger">動画結合</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>字幕を焼き込む動画をドラッグ＆ドロップします。</li><li>SRT の内容を貼り付けるか1行に1文ずつ入力し、位置・スタイル・比率を選びます。</li><li>プレビューで確認して「字幕を焼き込む」を押すと、字幕入りの動画が保存されます。</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>人気の作業組み合わせ</h2><p>よく続けて行う作業をまとめて開けます。</p></div>
+    <div class="combo-grid"><a class="combo-card" href="shorts-studio.html"><strong>ショート作成 → 字幕を調整</strong><span>9:16 クロップとフック見出しを付けてから、字幕ツールで文言を整えます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="video-resizer.html"><strong>横動画 → 9:16 ショート</strong><span>16:9 動画をクロップまたはぼかし余白で縦画面に合わせます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="remove-silence.html"><strong>無音をカットしてから圧縮</strong><span>無音区間を除いて長さを短縮し、圧縮ツールで容量を下げます。</span><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="video-to-gif.html"><strong>ハイライトを GIF に</strong><span>先にトリミングで区間を決め、GIF ツールで3秒前後のアニメ GIF を作ります。</span><span class="combo-go">ツールを開く →</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問 — 字幕を焼き込む</h2>
+<div class="faq">
+<details open><summary>SRT 字幕ファイルはどう入れますか？</summary><p>SRT ファイルをテキストエディタで開いてすべてコピーし、字幕欄に貼り付けます。タイムコード（-->）があればその時点に合わせて表示されます。</p></details>
+<details><summary>SRT なしでテキストだけでも入れられますか？</summary><p>はい。1行に1文ずつ書くと、動画の長さを行数で分けて均等に表示されます。</p></details>
+<details><summary>9:16 セーフゾーンの位置はどう選びますか？</summary><p>字幕の位置で下・中央・上を選びます。下はショートの UI ボタンに隠れない下側の安全領域に配置されます。</p></details>
+<details><summary>字幕のスタイルには何がありますか？</summary><p>半透明ボックス、縁取り、アクセントバーの3種類で、文字サイズを小・中・大に調整できます。</p></details>
+<details><summary>字幕が長い場合はどう表示されますか？</summary><p>画面幅に合わせて自動で改行し、最大4行まで表示します。短く分けた方が見やすくなります。</p></details>
+</div>
+</section>
+<section class="sister" aria-label="姉妹サイト">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。ClipFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div><a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>MP3Feather — 無料の音声ツール14種</h2><p>MP3 カット・変換・結合・圧縮・無音除去・エフェクト・タグ編集・10バンドEQまで14種。動画から取り出した音声もブラウザ内ですぐ整えられます。</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/ja/" target="_blank" rel="noopener noreferrer">MP3Feather を開く ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a><p>ブラウザだけで動く無料の動画・ショートツール8種。登録も透かしもサーバー送信もありません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">動画ツール</p><nav class="foot-links" aria-label="動画ツール"><a href="shorts-studio.html">ショートスタジオ</a><a href="video-trimmer.html">動画トリミング</a><a href="video-resizer.html">9:16 ショート変換</a><a href="remove-silence.html">動画の無音カット</a><a href="compress-video.html">動画圧縮</a><a href="video-to-gif.html">動画 → GIF</a><a href="add-subtitles.html">字幕を焼き込む</a><a href="video-merger.html">動画結合</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../add-subtitles.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/add-subtitles.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="add-subtitles.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/add-subtitles.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

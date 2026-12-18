@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-4PhAotxw7hjVDSBiJaYOaRwESFAC0e+Hc1vZVvZD/rw=&#x27; &#x27;sha256-odP17cUCELfoaSgb03NeRffNLH0LMe5VLtg6rg9vfKg=&#x27; &#x27;sha256-x20wgzY2fsaIqweg0W5Kwd7hHnyoSdTeQajDdZx8h/Y=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>동영상 GIF 변환 — MP4·WebM을 움짤 GIF로 (무료) | ClipFeather</title>
+<meta name="description" content="영상의 원하는 구간을 FPS·폭을 골라 실제 GIF89a 애니메이션으로 변환합니다. 순수 JS 인코더로 브라우저에서 무료 처리, 최대 15초 구간.">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/video-to-gif.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/video-to-gif.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/video-to-gif.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/video-to-gif.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/video-to-gif.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="동영상 GIF 변환 — MP4·WebM을 움짤 GIF로 (무료) | ClipFeather">
+<meta property="og:description" content="영상의 원하는 구간을 FPS·폭을 골라 실제 GIF89a 애니메이션으로 변환합니다. 순수 JS 인코더로 브라우저에서 무료 처리, 최대 15초 구간.">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/video-to-gif.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 영상·쇼츠 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동영상 GIF 변환 — MP4·WebM을 움짤 GIF로 (무료) | ClipFeather">
+<meta name="twitter:description" content="영상의 원하는 구간을 FPS·폭을 골라 실제 GIF89a 애니메이션으로 변환합니다. 순수 JS 인코더로 브라우저에서 무료 처리, 최대 15초 구간.">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "움짤 GIF는 어떻게 만드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영상을 올리고 타임라인에서 3초 안팎의 구간을 고른 뒤, 폭 320~480 px와 FPS 12~15를 선택해 'GIF 만들기'를 누르면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GIF 용량이 너무 커요. 어떻게 줄이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로 폭을 줄이고 FPS를 낮추며, 구간 길이를 짧게 하면 용량이 크게 줄어듭니다. 예를 들어 480 px·15 fps보다 320 px·10 fps가 훨씬 가볍습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만들어지는 GIF는 어떤 형식인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "표준 GIF89a 애니메이션(.gif)으로, 무한 반복으로 재생됩니다. 알파 채널 없이 256색 팔레트로 인코딩됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최대 몇 초까지 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "도구는 15초 구간까지 지원합니다. 그보다 긴 구간은 파일이 매우 커지므로 앞부분만 잘라 여러 개로 나누는 편이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소리도 GIF에 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. GIF 형식은 소리를 지원하지 않습니다. 소리가 필요하면 영상이나 오디오 파일로 저장해 주세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClipFeather 동영상 → GIF",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript, HTML5 video and MediaRecorder",
+  "url": "https://doowoki1.github.io/clip-feather/video-to-gif.html",
+  "description": "영상의 원하는 구간을 FPS·폭을 골라 실제 GIF89a 애니메이션으로 변환합니다. 순수 JS 인코더로 브라우저에서 무료 처리, 최대 15초 구간.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "동영상 → GIF",
+      "item": "https://doowoki1.github.io/clip-feather/video-to-gif.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 업로드 0% · 영상이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">가입 없음 · 무료 · 워터마크 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>영상·쇼츠 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">영상 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">영상 도구</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">쇼츠 스튜디오</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">영상 자르기</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 쇼츠 변환</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">영상 무음 제거</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">영상 용량 압축</span></a><a href="video-to-gif.html" aria-current="page"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">동영상 → GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">자막 입히기</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">영상 합치기</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="video-to-gif.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/video-to-gif.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/video-to-gif.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>동영상 → GIF</span></p>
+    <h1>동영상 → GIF — 구간과 FPS를 골라 움짤 만들기</h1>
+    <p class="lead">영상에서 GIF로 만들 구간, FPS(8~20), 가로 폭(240~480px)을 고르면 내장 GIF89a 인코더가 실제 .gif 파일로 만들어 줍니다. 외부 라이브러리 없이 브라우저에서 바로 처리합니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>GIF 설정</h2>  <div class="field"><div class="two-col"><div><label class="field-label" for="start-time">시작</label><input class="input" id="start-time" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div><label class="field-label" for="end-time">끝</label><input class="input" id="end-time" type="number" min="0" step="0.01" value="3" inputmode="decimal"></div></div></div>
+  <div class="field"><label class="field-label" for="fps-select">초당 프레임 (FPS)</label><select class="select" id="fps-select"><option value="8">8 fps</option><option value="10">10 fps</option><option value="12" selected>12 fps</option><option value="15">15 fps</option><option value="20">20 fps</option></select></div>
+  <div class="field"><label class="field-label" for="width-select">가로 폭</label><select class="select" id="width-select"><option value="240">240 px</option><option value="320" selected>320 px</option><option value="480">480 px</option></select></div>
+  <div class="field"><div class="summary" id="gif-summary">-</div></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>GIF 만들기</button></div><p class="note">구간은 최대 15초를 권장합니다. 폭과 FPS를 낮추면 파일이 가벼워집니다.</p><p class="note format-note" id="format-note"></p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="GIF로 만들 영상을 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>GIF로 만들 영상을 끌어다 놓으세요</strong>
+    <span class="hint">MP4 · WebM · MOV — 3초 안팎의 짧은 구간이 알맞습니다</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv" aria-label="GIF로 만들 영상을 끌어다 놓으세요">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div><span class="editor-meta" id="editor-meta">-</span></div>
+
+  <div class="stage-wrap"><video id="src-video" class="src-video" playsinline controls preload="metadata"></video></div>
+  <div class="timeline">
+    <div class="tl-track" aria-hidden="true"><div class="tl-sel" id="tl-sel"></div><div class="tl-play" id="tl-play"></div></div>
+    <div class="tl-ranges">
+      <label class="tl-range-row"><span>시작</span><input class="range" id="start-range" type="range" min="0" max="1" step="0.01" value="0"></label>
+      <label class="tl-range-row"><span>끝</span><input class="range" id="end-range" type="range" min="0" max="1" step="0.01" value="1"></label>
+    </div>
+  </div>
+
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <video class="video-preview" id="result-video" controls playsinline preload="metadata" aria-label="결과 영상 미리보기" hidden></video>
+  <img class="gif-preview" id="result-img" alt="결과 GIF 미리보기" hidden>
+
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">다음 작업으로 바로 보내기<small>파일을 다시 올리지 않고 이어서 편집</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="shorts-studio.html" data-target="shorts-studio">쇼츠 스튜디오</a><a class="handoff-chip" href="video-trimmer.html" data-target="video-trimmer">영상 자르기</a><a class="handoff-chip" href="video-resizer.html" data-target="video-resizer">9:16 쇼츠 변환</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">영상 무음 제거</a><a class="handoff-chip" href="compress-video.html" data-target="compress-video">영상 용량 압축</a><a class="handoff-chip" href="add-subtitles.html" data-target="add-subtitles">자막 입히기</a><a class="handoff-chip" href="video-merger.html" data-target="video-merger">영상 합치기</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>GIF로 만들 영상을 올리고 타임라인에서 구간을 정합니다.</li><li>FPS와 가로 폭을 고르면 예상 프레임 수와 크기가 표시됩니다.</li><li>'GIF 만들기'를 누르면 실제 GIF89a 파일로 저장됩니다.</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>인기 작업 조합</h2><p>자주 이어서 하는 작업을 한 번에 열어 보세요.</p></div>
+    <div class="combo-grid"><a class="combo-card" href="shorts-studio.html"><strong>쇼츠 만들기 → 자막 다듬기</strong><span>9:16 크롭과 후킹 타이틀을 입힌 뒤 자막 도구로 문구를 다듬습니다.</span><span class="combo-go">도구 열기 →</span></a><a class="combo-card" href="video-resizer.html"><strong>가로 영상 → 9:16 쇼츠 변환</strong><span>16:9 영상을 크롭 또는 블러 여백으로 세로 화면에 맞춥니다.</span><span class="combo-go">도구 열기 →</span></a><a class="combo-card" href="remove-silence.html"><strong>말없는 구간 자르고 압축하기</strong><span>무음 구간을 제거해 길이를 줄인 뒤, 압축 도구로 용량을 낮춥니다.</span><span class="combo-go">도구 열기 →</span></a><a class="combo-card" href="video-to-gif.html"><strong>하이라이트를 GIF로 만들기</strong><span>자르기로 구간을 먼저 정한 뒤 GIF 도구로 3초 안팎의 움짤을 만듭니다.</span><span class="combo-go">도구 열기 →</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문 — 동영상 → GIF</h2>
+<div class="faq">
+<details open><summary>움짤 GIF는 어떻게 만드나요?</summary><p>영상을 올리고 타임라인에서 3초 안팎의 구간을 고른 뒤, 폭 320~480 px와 FPS 12~15를 선택해 'GIF 만들기'를 누르면 됩니다.</p></details>
+<details><summary>GIF 용량이 너무 커요. 어떻게 줄이나요?</summary><p>가로 폭을 줄이고 FPS를 낮추며, 구간 길이를 짧게 하면 용량이 크게 줄어듭니다. 예를 들어 480 px·15 fps보다 320 px·10 fps가 훨씬 가볍습니다.</p></details>
+<details><summary>만들어지는 GIF는 어떤 형식인가요?</summary><p>표준 GIF89a 애니메이션(.gif)으로, 무한 반복으로 재생됩니다. 알파 채널 없이 256색 팔레트로 인코딩됩니다.</p></details>
+<details><summary>최대 몇 초까지 만들 수 있나요?</summary><p>도구는 15초 구간까지 지원합니다. 그보다 긴 구간은 파일이 매우 커지므로 앞부분만 잘라 여러 개로 나누는 편이 좋습니다.</p></details>
+<details><summary>소리도 GIF에 들어가나요?</summary><p>아니요. GIF 형식은 소리를 지원하지 않습니다. 소리가 필요하면 영상이나 오디오 파일로 저장해 주세요.</p></details>
+</div>
+</section>
+<section class="sister" aria-label="자매 사이트">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC부터 PDF 합치기·압축·서명·OCR까지 29종. ClipFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div><a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>MP3Feather — 무료 오디오 도구 14종</h2><p>MP3 자르기·변환·합치기·압축·무음 제거·이펙트·태그 편집·10밴드 EQ까지 14종. 동영상에서 뽑은 소리도 브라우저 안에서 바로 다듬습니다.</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/" target="_blank" rel="noopener noreferrer">MP3Feather 열기 ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>영상·쇼츠 도구</small></a><p>브라우저에서만 실행되는 무료 영상·쇼츠 도구 8종. 가입도 워터마크도 서버 업로드도 없습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">영상 도구</p><nav class="foot-links" aria-label="영상 도구"><a href="shorts-studio.html">쇼츠 스튜디오</a><a href="video-trimmer.html">영상 자르기</a><a href="video-resizer.html">9:16 쇼츠 변환</a><a href="remove-silence.html">영상 무음 제거</a><a href="compress-video.html">영상 용량 압축</a><a href="video-to-gif.html">동영상 → GIF</a><a href="add-subtitles.html">자막 입히기</a><a href="video-merger.html">영상 합치기</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="video-to-gif.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/video-to-gif.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/video-to-gif.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/gif.js"></script>
+<script src="assets/video-to-gif.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

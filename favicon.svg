@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cfg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17356e"/>
+      <stop offset=".58" stop-color="#1e4fa3"/>
+      <stop offset="1" stop-color="#0a1a33"/>
+    </linearGradient>
+    <radialGradient id="cfr" cx=".88" cy=".12" r=".72">
+      <stop offset="0" stop-color="#ff6b4a" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cfa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd08a"/>
+      <stop offset="1" stop-color="#f6a512"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#cfg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#cfr)"/>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49 7.6c-9.7-1.2-17 2.8-20.1 9.4-2.1 4.7.3 10.2 5.1 11.8 4.9 1.6 10.4-1.2 12.7-6.2 2.1-4.6 2.3-9.9 1.6-15z"/>
+    <path d="M40.5 16.4 14 43.8"/>
+    <path d="M14 43.8 12 50.4l6.4-1.2"/>
+  </g>
+  <rect x="29.5" y="37.5" width="27" height="19" rx="5" fill="url(#cfa)"/>
+  <path d="M39.2 43.2v8.4l8.4-4.2z" fill="#0a1a33"/>
+</svg>
