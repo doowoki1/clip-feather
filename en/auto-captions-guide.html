@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-G9H4gL0i75ExKk/QuJ4DzC77TrsC7ALMSdWOG9hvXv4=&#x27; &#x27;sha256-hfwdVdi3CjsvD8mJchOWn63pPojCcjDxOaqwwqi7wtk=&#x27; &#x27;sha256-kZKsWddhTNI7DXwjfkut5U0/Ii5ARaJmUScG9QzYINg=&#x27; &#x27;sha256-/Qq31Qg2vZy6vxDw1F8D78AWrkXw6q3n1UpJr6bbYgI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to Make Auto Captions — Free Subtitle Burn-in for Shorts (2026) | ClipFeather</title>
+<meta name="description" content="A practical guide to putting captions on Shorts and Reels for free: SRT timecodes, line-by-line text, six styles and safe-zone placement — all in your browser.">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/auto-captions-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="How to Make Auto Captions — Free Subtitle Burn-in for Shorts (2026) | ClipFeather">
+<meta property="og:description" content="A practical guide to putting captions on Shorts and Reels for free: SRT timecodes, line-by-line text, six styles and safe-zone placement — all in your browser.">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — Video &amp; Shorts Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Make Auto Captions — Free Subtitle Burn-in for Shorts (2026) | ClipFeather">
+<meta name="twitter:description" content="A practical guide to putting captions on Shorts and Reels for free: SRT timecodes, line-by-line text, six styles and safe-zone placement — all in your browser.">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Make Auto Captions for Free",
+  "description": "A practical guide to putting captions on Shorts and Reels for free: SRT timecodes, line-by-line text, six styles and safe-zone placement — all in your browser.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html"
+  },
+  "image": "https://doowoki1.github.io/clip-feather/assets/og.png",
+  "articleSection": "Video & Shorts Guides"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it transcribe speech automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ClipFeather subtitle tool focuses on burning captions you provide (SRT or plain text) into the video. For transcription, paste an SRT downloaded from YouTube Studio or type your script line by line. In-browser speech recognition (Whisper) is under consideration for a later update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many caption styles are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Six: dark box, outline, accent bar, translucent box (glass), neon glow and keyword highlight (karaoke), plus small, medium and large font sizes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I do it without a subtitle file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type one caption per line and the tool spreads them evenly across the video."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the captioned video free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free with no watermark. Captions are burned into the picture so they show the same on every platform."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my video and captions uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Caption rendering and encoding run only inside your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How to Make Auto Captions — Free Subtitle Burn-in for Shorts (2026) | ClipFeather",
+  "description": "A practical guide to putting captions on Shorts and Reels for free: SRT timecodes, line-by-line text, six styles and safe-zone placement — all in your browser.",
+  "url": "https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/en/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Auto captions guide",
+      "item": "https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded · videos never leave your device</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">No sign-up · Free · No watermark</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/en/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/en/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>Video & Shorts Tools</small></a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">Video tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">Video tools</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">Shorts Studio</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">Video Trimmer</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 Shorts Resizer</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">Remove Silence</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">Compress Video</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">Video to GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">Add Subtitles</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">Video Merger</span></a><a href="add-music.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.6V6.2l9.6-2v11.2"/><ellipse cx="6.6" cy="17.8" rx="2.6" ry="2.1"/><ellipse cx="16.2" cy="15.6" rx="2.6" ry="2.1"/></svg></span><span class="dd-label">Add Music to Video</span></a><a href="mute-video.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L11.4 6v12L7.1 14.4H4z"/><path d="M15.4 9.6l5.2 4.8M20.6 9.6l-5.2 4.8"/></svg></span><span class="dd-label">Mute Video</span></a><a href="video-speed.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8.2 8.2 0 1 1 16 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/><path d="M6.2 14.6l1.5 1M17.8 14.6l-1.5 1"/></svg></span><span class="dd-label">Video Speed</span></a><a href="video-thumbnail.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="M4.4 17.2l4.8-4.8 3.4 3.4 3.6-3.6 3.4 3.6"/></svg></span><span class="dd-label">Shorts Cover & Thumbnail</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">Guides</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../auto-captions-guide.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link is-on" href="auto-captions-guide.html" hreflang="en" lang="en" aria-current="true"><span class="lg-full">EN</span></a><a class="lang-link" href="../ja/auto-captions-guide.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>Auto captions guide</span></p>
+    <h1>How to Make Auto Captions for Free</h1>
+    <p class="lead">Most people watch Shorts and Reels on mute, so captions are effectively required. This guide covers three ways to prepare captions and the steps to burn them into the video on timecodes with a free browser tool — no uploads.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files are never uploaded — everything runs inside this browser.</p>
+  </div>
+<section class="section article-body">
+<h2>Three ways to prepare captions</h2>
+<p>First, paste an SRT file you already have (for example from YouTube Studio). Second, write one caption per line and the tool spreads them evenly over the video length. Third, type the lines yourself with SRT-style timecodes.</p>
+
+<h2>SRT timecode example</h2>
+<p>SRT entries stack a number, a start–end time and the text, separated by a blank line. Times use hours:minutes:seconds,milliseconds with an arrow (-->) between them: 1 / 00:00:00,200 --> 00:00:01,800 / First caption</p>
+<p>The ClipFeather subtitle tool reads this format as-is and shows each line at the given moment. If there are no timecodes, it divides the video length evenly across the lines.</p>
+
+<h2>Caption styles that read well on Shorts</h2>
+<ul><li>Dark box and translucent box: text stays clear even over bright footage.</li><li>Outline: covers nothing, so it sits naturally over people and scenery.</li><li>Accent bar and neon glow: when the key line must pop.</li><li>Keyword highlight (karaoke): lights up the word being spoken to hold attention.</li></ul>
+
+<h2>Safe-zone placement and export steps</h2>
+<p>Shorts overlap the lower area with like, comment and share buttons, so captions placed too low get hidden. “Bottom safe zone” keeps them above those buttons. Add the video, paste captions, choose style, position and 9:16 aspect, check the preview and press “Burn subtitles”.</p>
+</section>
+<section class="section steps">
+<h2>How to use</h2>
+<ol><li>Open “Add subtitles” or “Shorts Studio”.</li><li>Add the video, then paste SRT or type one caption per line.</li><li>Choose style, position and aspect, check the preview and save.</li></ol>
+</section>
+<section class="section">
+<h2>Frequently asked questions — Auto captions guide</h2>
+<div class="faq">
+<details open><summary>Does it transcribe speech automatically?</summary><p>The ClipFeather subtitle tool focuses on burning captions you provide (SRT or plain text) into the video. For transcription, paste an SRT downloaded from YouTube Studio or type your script line by line. In-browser speech recognition (Whisper) is under consideration for a later update.</p></details>
+<details><summary>How many caption styles are there?</summary><p>Six: dark box, outline, accent bar, translucent box (glass), neon glow and keyword highlight (karaoke), plus small, medium and large font sizes.</p></details>
+<details><summary>Can I do it without a subtitle file?</summary><p>Yes. Type one caption per line and the tool spreads them evenly across the video.</p></details>
+<details><summary>Is the captioned video free?</summary><p>It is free with no watermark. Captions are burned into the picture so they show the same on every platform.</p></details>
+<details><summary>Are my video and captions uploaded?</summary><p>No. Caption rendering and encoding run only inside your browser.</p></details>
+</div>
+</section>
+<section class="section">
+<h2>Keep reading</h2>
+<div class="combo-grid"><a class="combo-card" href="add-subtitles.html"><strong>Add subtitles tool</strong><span class="combo-go">Open tool →</span></a><a class="combo-card" href="shorts-studio.html"><strong>Shorts Studio</strong><span class="combo-go">Open tool →</span></a><a class="combo-card" href="guide-subtitles.html"><strong>Subtitle guide</strong><span class="combo-go">Open tool →</span></a></div>
+</section>
+<section class="sister" aria-label="Sister sites">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">Sister sites</span><h2>ImgFeather — 29 free image & PDF tools</h2><p>Image compression, conversion and HEIC plus PDF merge, compress, sign and OCR — 29 tools in all. Like ClipFeather, every file is processed in your browser and never uploaded.</p></div><a class="btn" href="https://imgfeather.com/en/" target="_blank" rel="noopener noreferrer">Visit imgfeather.com ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">Sister sites</span><h2>MP3Feather — 14 free audio tools</h2><p>Trimming, converting, joining, compressing, silence removal, effects, tag editing and a 10-band EQ — 14 tools. Refine the audio you cut from a video, right in your browser.</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/en/" target="_blank" rel="noopener noreferrer">Open MP3Feather ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>Video & Shorts Tools</small></a><p>Twelve free video and Shorts tools that run entirely in your browser. No sign-up, no watermark, no uploads.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">Video tools</p><nav class="foot-links" aria-label="Video tools"><a href="shorts-studio.html">Shorts Studio</a><a href="video-trimmer.html">Video Trimmer</a><a href="video-resizer.html">9:16 Shorts Resizer</a><a href="remove-silence.html">Remove Silence</a><a href="compress-video.html">Compress Video</a><a href="video-to-gif.html">Video to GIF</a><a href="add-subtitles.html">Add Subtitles</a><a href="video-merger.html">Video Merger</a><a href="add-music.html">Add Music to Video</a><a href="mute-video.html">Mute Video</a><a href="video-speed.html">Video Speed</a><a href="video-thumbnail.html">Shorts Cover & Thumbnail</a></nav></div><div><p class="foot-title">Guides</p><nav class="foot-links" aria-label="Guides"><a href="guides.html">Video & Shorts Guides</a><a href="guide-shorts-editing.html">Shorts editing guide</a><a href="guide-video-compression.html">Video compression guide</a><a href="guide-subtitles.html">Subtitle burn-in guide</a></nav></div><div><p class="foot-title">Popular tasks</p><nav class="foot-links" aria-label="Popular tasks"><a href="mov-to-mp4.html">MOV to MP4</a><a href="webm-to-mp4.html">WebM to MP4</a><a href="video-compressor-discord.html">Video compressor for Discord</a><a href="shorts-cover-maker.html">Shorts cover maker</a><a href="auto-captions-guide.html">Auto captions guide</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms.html">Terms of Use</a><span aria-hidden="true">·</span><a href="contact.html">Contact</a><span aria-hidden="true">·</span><a href="contact.html#ad">Advertising & partnerships</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/en/" rel="noopener">Sister site · ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/en/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="Language"><a href="../auto-captions-guide.html" hreflang="ko" lang="ko">Korean</a><span aria-hidden="true">·</span><a href="auto-captions-guide.html" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/auto-captions-guide.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · Everything runs in your browser.</p>
+ </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

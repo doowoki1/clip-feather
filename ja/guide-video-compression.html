@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-S+5hyleBEnfiJFjDlf0i0vQy4UU60Yl4PL+LwZp1DM4=&#x27; &#x27;sha256-SuldzFrX89egHOgN2mjJcW2NfXXpJxqIlXhvyAx2XVw=&#x27; &#x27;sha256-Jp40qNZH61opzuqTBK2+Si+GunKCulPsPEsOmMJVuO8=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>動画容量削減ガイド — 画質を保って 10MB・16MB・25MB に収める（2026） | ClipFeather</title>
+<meta name="description" content="Discord の 10MB、WhatsApp の 16MB、メールの 25MB の上限に合わせて動画容量を減らす方法をまとめました。ビットレートの計算、解像度の選び方、無料ブラウザ圧縮の手順を案内します。">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/ja/guide-video-compression.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/guide-video-compression.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/guide-video-compression.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/guide-video-compression.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/guide-video-compression.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="動画容量削減ガイド — 画質を保って 10MB・16MB・25MB に収める（2026） | ClipFeather">
+<meta property="og:description" content="Discord の 10MB、WhatsApp の 16MB、メールの 25MB の上限に合わせて動画容量を減らす方法をまとめました。ビットレートの計算、解像度の選び方、無料ブラウザ圧縮の手順を案内します。">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/ja/guide-video-compression.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 動画・ショートツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="動画容量削減ガイド — 画質を保って 10MB・16MB・25MB に収める（2026） | ClipFeather">
+<meta name="twitter:description" content="Discord の 10MB、WhatsApp の 16MB、メールの 25MB の上限に合わせて動画容量を減らす方法をまとめました。ビットレートの計算、解像度の選び方、無料ブラウザ圧縮の手順を案内します。">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "動画容量削減ガイド：目標容量に合わせるビットレート計算と実践設定",
+  "description": "Discord の 10MB、WhatsApp の 16MB、メールの 25MB の上限に合わせて動画容量を減らす方法をまとめました。ビットレートの計算、解像度の選び方、無料ブラウザ圧縮の手順を案内します。",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://doowoki1.github.io/clip-feather/ja/guide-video-compression.html"
+  },
+  "image": "https://doowoki1.github.io/clip-feather/assets/og.png",
+  "articleSection": "動画・ショートガイド"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "動画を 10MB 以下にするには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「動画圧縮」で「Discord 10MB」プリセットを押すと、動画の長さに合わせてビットレートが自動計算されます。提案された解像度と予想容量を確認して「圧縮する」を押します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "容量を減らしても画質をできるだけ保つには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まずトリミングと無音カットで動画を短くし、長さに合ったビットレートを選び、解像度を下げすぎないのがコツです。720p で 900 kbps 以上あれば、ほとんどの映像がきれいに保てます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WhatsApp・メール用のプリセットもありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。WhatsApp 16MB、Discord・カカオ 20MB、メール 25MB のプリセットが用意されています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "圧縮した動画は何形式ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最新のブラウザでは H.264 MP4 で実時間を待たずに保存し、非対応なら MediaRecorder（MP4 または WebM）に自動で切り替わります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "動画はサーバーに上げられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。圧縮はブラウザ内だけで処理され、ファイルは外部に送信されません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ビットレートを上げるほど画質は良くなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一定までは良くなりますが、上限を超えると元の映像以上にはなりません。元と同じかやや下のビットレートで、解像度を 720p 以上に保つのがバランスの良い設定です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "容量を減らすと音質はどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "音声ビットレートを 128 → 96 → 64 kbps と下げると、人の声はほとんど気にならない程度ですが、音楽中心の動画では少しこもることがあります。会話中心なら 96 kbps がおすすめです。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "動画・ショートガイド",
+      "item": "https://doowoki1.github.io/clip-feather/ja/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "動画容量を減らすガイド",
+      "item": "https://doowoki1.github.io/clip-feather/ja/guide-video-compression.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード 0%・動画は端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">登録不要・無料・透かしなし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">動画ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">動画ツール</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">ショートスタジオ</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">動画トリミング</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 ショート変換</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">動画の無音カット</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">動画圧縮</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">動画 → GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">字幕を焼き込む</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">動画結合</span></a><a href="add-music.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.6V6.2l9.6-2v11.2"/><ellipse cx="6.6" cy="17.8" rx="2.6" ry="2.1"/><ellipse cx="16.2" cy="15.6" rx="2.6" ry="2.1"/></svg></span><span class="dd-label">動画に音楽を追加</span></a><a href="mute-video.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L11.4 6v12L7.1 14.4H4z"/><path d="M15.4 9.6l5.2 4.8M20.6 9.6l-5.2 4.8"/></svg></span><span class="dd-label">動画の音声を消す</span></a><a href="video-speed.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8.2 8.2 0 1 1 16 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/><path d="M6.2 14.6l1.5 1M17.8 14.6l-1.5 1"/></svg></span><span class="dd-label">動画の速度調整</span></a><a href="video-thumbnail.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="M4.4 17.2l4.8-4.8 3.4 3.4 3.6-3.6 3.4 3.6"/></svg></span><span class="dd-label">ショートカバー・サムネイル</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">ガイド</a>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../guide-video-compression.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/guide-video-compression.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="guide-video-compression.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <a href="guides.html">動画・ショートガイド</a> › <span>動画容量を減らすガイド</span></p>
+    <h1>動画容量削減ガイド：目標容量に合わせるビットレート計算と実践設定</h1>
+    <p class="lead">メッセンジャーやメールにはアップロード上限があり、少し長い動画でも「容量オーバー」になります。このガイドでは、目標容量から必要なビットレートを求める公式、解像度の選び方、ClipFeather の目標容量プリセットで一度に合わせる方法を説明します。</p>
+    <p class="updated">最終更新： 2026年12月19日</p>
+  </div>
+<section class="section article-body">
+<h2>目標容量からビットレートを求める公式</h2>
+<p>動画ビットレート（kbps）＝ 目標容量（MB）× 8192 ÷ 動画の長さ（秒）− 音声ビットレート（kbps）。たとえば 10MB を30秒の動画に収めるなら、10 × 8192 ÷ 30 ≈ 2730 kbps から音声 96 kbps を引いた約 2630 kbps が動画ビットレートになります。ClipFeather の「目標容量プリセット」はこの計算を自動で行います。</p>
+
+<h2>目標容量別のおすすめプリセット</h2>
+<ul><li>Discord 10MB — 無料アカウントの上限。60秒なら約 1.3 Mbps で 720p が適切です。</li><li>Discord・カカオ 20MB — 同じ長さで余裕が2倍になり、720p をより安定して保てます。</li><li>WhatsApp 16MB — ドキュメントやステータス共有に合う中間の容量です。</li><li>メール 25MB — Gmail など多くのメールサービスの添付上限に合わせます。</li></ul>
+
+<h2>解像度とビットレートの選び方</h2>
+<p>ビットレートが 900 kbps 以上なら 720p、400〜900 kbps なら 480p、それ未満なら 360p にすると文字や輪郭がにじみにくくなります。トーク・講義・画面録画は 720p・1.5 Mbps で十分で、動きの速いゲームやスポーツは同じ容量なら解像度を下げてビットレートを上げる方がきれいです。</p>
+
+<h2>圧縮の前にしておくと良いこと</h2>
+<p>先に「動画トリミング」や「無音カット」で不要な区間を削ると、同じ目標容量でも画質をずっと良く保てます。音声が不要なら「動画の音声を消す」でミュートし、音声の分を映像に回せます。圧縮後は「動画圧縮」の予想容量と結果サイズを見比べ、目標内に収まったか確認しましょう。</p>
+</section>
+<section class="section guide-tools">
+<h2>この記事で使うツール</h2>
+<div class="handoff-chips"><a class="handoff-chip" href="compress-video.html">動画圧縮</a><a class="handoff-chip" href="video-trimmer.html">動画トリミング</a><a class="handoff-chip" href="remove-silence.html">動画の無音カット</a><a class="handoff-chip" href="mute-video.html">動画の音声を消す</a><a class="handoff-chip" href="video-speed.html">動画の速度調整</a></div>
+</section>
+<section class="section article-body ja-detail" lang="ja">
+<h2>容量削減で失敗しないための確認リスト</h2>
+<p>圧縮を始める前に、まず動画の長さを確認しましょう。目標容量が同じでも、長さが 2 倍になれば使えるビットレートは半分になります。不要な区間をトリミングや無音カットで先に削っておくと、同じ容量でも画質が格段に良くなります。</p>
+<p>書き出し後は、結果のサイズが目標容量を下回っているかを確認してください。計算上は収まるはずでも、映像の内容によっては数 % 前後することがあります。その場合はビットレートを 1 段階下げるか、解像度を 480p に下げて再度試してください。</p>
+</section>
+<section class="section">
+<h2>よくある質問 — 動画容量を減らすガイド</h2>
+<div class="faq">
+<details open><summary>動画を 10MB 以下にするには？</summary><p>「動画圧縮」で「Discord 10MB」プリセットを押すと、動画の長さに合わせてビットレートが自動計算されます。提案された解像度と予想容量を確認して「圧縮する」を押します。</p></details>
+<details><summary>容量を減らしても画質をできるだけ保つには？</summary><p>まずトリミングと無音カットで動画を短くし、長さに合ったビットレートを選び、解像度を下げすぎないのがコツです。720p で 900 kbps 以上あれば、ほとんどの映像がきれいに保てます。</p></details>
+<details><summary>WhatsApp・メール用のプリセットもありますか？</summary><p>はい。WhatsApp 16MB、Discord・カカオ 20MB、メール 25MB のプリセットが用意されています。</p></details>
+<details><summary>圧縮した動画は何形式ですか？</summary><p>最新のブラウザでは H.264 MP4 で実時間を待たずに保存し、非対応なら MediaRecorder（MP4 または WebM）に自動で切り替わります。</p></details>
+<details><summary>動画はサーバーに上げられますか？</summary><p>いいえ。圧縮はブラウザ内だけで処理され、ファイルは外部に送信されません。</p></details>
+<details><summary>ビットレートを上げるほど画質は良くなりますか？</summary><p>一定までは良くなりますが、上限を超えると元の映像以上にはなりません。元と同じかやや下のビットレートで、解像度を 720p 以上に保つのがバランスの良い設定です。</p></details>
+<details><summary>容量を減らすと音質はどうなりますか？</summary><p>音声ビットレートを 128 → 96 → 64 kbps と下げると、人の声はほとんど気にならない程度ですが、音楽中心の動画では少しこもることがあります。会話中心なら 96 kbps がおすすめです。</p></details>
+</div>
+</section>
+<section class="section">
+<h2>続けて読む</h2>
+<div class="combo-grid"><a class="combo-card" href="video-compressor-discord.html"><strong>Discord 動画の容量削減</strong><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="guides.html"><strong>ガイドをすべて見る</strong><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="webm-to-mp4.html"><strong>WebM を MP4 に変換</strong><span class="combo-go">ツールを開く →</span></a></div>
+</section>
+<section class="sister" aria-label="姉妹サイト">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。ClipFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div><a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>MP3Feather — 無料の音声ツール14種</h2><p>MP3 カット・変換・結合・圧縮・無音除去・エフェクト・タグ編集・10バンドEQまで14種。動画から取り出した音声もブラウザ内ですぐ整えられます。</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/ja/" target="_blank" rel="noopener noreferrer">MP3Feather を開く ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a><p>ブラウザだけで動く無料の動画・ショートツール12種。登録も透かしもサーバー送信もありません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">動画ツール</p><nav class="foot-links" aria-label="動画ツール"><a href="shorts-studio.html">ショートスタジオ</a><a href="video-trimmer.html">動画トリミング</a><a href="video-resizer.html">9:16 ショート変換</a><a href="remove-silence.html">動画の無音カット</a><a href="compress-video.html">動画圧縮</a><a href="video-to-gif.html">動画 → GIF</a><a href="add-subtitles.html">字幕を焼き込む</a><a href="video-merger.html">動画結合</a><a href="add-music.html">動画に音楽を追加</a><a href="mute-video.html">動画の音声を消す</a><a href="video-speed.html">動画の速度調整</a><a href="video-thumbnail.html">ショートカバー・サムネイル</a></nav></div><div><p class="foot-title">ガイド</p><nav class="foot-links" aria-label="ガイド"><a href="guides.html">動画・ショートガイド</a><a href="guide-shorts-editing.html">ショート編集ガイド</a><a href="guide-video-compression.html">動画容量を減らすガイド</a><a href="guide-subtitles.html">動画の字幕焼き込みガイド</a></nav></div><div><p class="foot-title">人気の作業</p><nav class="foot-links" aria-label="人気の作業"><a href="mov-to-mp4.html">MOV を MP4 に変換</a><a href="webm-to-mp4.html">WebM を MP4 に変換</a><a href="video-compressor-discord.html">Discord 動画の容量削減</a><a href="shorts-cover-maker.html">ショートカバー作成</a><a href="auto-captions-guide.html">自動字幕の作り方</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../guide-video-compression.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/guide-video-compression.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="guide-video-compression.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

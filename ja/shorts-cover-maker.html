@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-yJVETYtMyYqlBlimqquEzfKrXNwVlqANK1ovZdsd3WA=&#x27; &#x27;sha256-iJgFbJ+Pj0qnCujD3YTtQZkPLylp9WBjqJeBjhBWypA=&#x27; &#x27;sha256-pQaDE4odd66jwoNUCFTXy+fZkiF7JYpVWXoRbMNedog=&#x27; &#x27;sha256-Jm0OlWgv5stqSQrzaHfgjY5yfVTbmVwKxxddXOufmK4=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ショートカバー・サムネイル作成 — 動画からフレームキャプチャ＋見出し（無料） | ClipFeather</title>
+<meta name="description" content="YouTube ショート・リールのカバーを、動画の好きな場面から見出しテキスト付きで 1080×1920 の PNG・JPG として作成。無料・透かしなし・ブラウザ内処理。">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/shorts-cover-maker.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/shorts-cover-maker.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/shorts-cover-maker.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="ショートカバー・サムネイル作成 — 動画からフレームキャプチャ＋見出し（無料） | ClipFeather">
+<meta property="og:description" content="YouTube ショート・リールのカバーを、動画の好きな場面から見出しテキスト付きで 1080×1920 の PNG・JPG として作成。無料・透かしなし・ブラウザ内処理。">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 動画・ショートツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ショートカバー・サムネイル作成 — 動画からフレームキャプチャ＋見出し（無料） | ClipFeather">
+<meta name="twitter:description" content="YouTube ショート・リールのカバーを、動画の好きな場面から見出しテキスト付きで 1080×1920 の PNG・JPG として作成。無料・透かしなし・ブラウザ内処理。">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "YouTube ショートのカバーはどう作りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "動画を追加してスライダーで場面を選び、見出しテキストを重ね、出力比率を「9:16 ショートカバー（1080×1920）」にします。PNG か JPG でそのまま保存できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "サムネイルに文字を入れられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。見出しテキストを入力し、位置（上・中央・下）と色（コーラル・アンバー・ホワイト）を選ぶと、自動で改行されて重なります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "サムネイル作成は無料ですか？透かしは入りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "無料で、透かし・登録・回数制限はありません。ファイルはブラウザ内だけで処理されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1080×1920 以外の比率もできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。元の比率と 16:9 サムネイル（1280×720）も選べるので、ブログや動画サイトのサムネイルにも使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PNG と JPG はどちらが良いですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文字がくっきりする PNG が画質面で有利で、ファイルを軽くしたいなら JPG を選びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カバー画像に映る文字が二重になっていませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "動画そのものに字幕が焼き込まれている場合、その字幕とカバー用の見出しが重なることがあります。見出しの位置を「上」か「下」にずらすと読みやすくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カバーを作り直すたびに最初からやり直しですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。動画を読み込んだままスライダーで場面を変え、見出しを直して何度でも保存し直せます。気に入る 1 枚ができるまで繰り返してください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ショートカバー・サムネイル作成 — 動画からフレームキャプチャ＋見出し（無料） | ClipFeather",
+  "description": "YouTube ショート・リールのカバーを、動画の好きな場面から見出しテキスト付きで 1080×1920 の PNG・JPG として作成。無料・透かしなし・ブラウザ内処理。",
+  "url": "https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/ja/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ショートカバー作成",
+      "item": "https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClipFeather ショートカバー作成",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript, HTML5 video and MediaRecorder",
+  "url": "https://doowoki1.github.io/clip-feather/ja/shorts-cover-maker.html",
+  "description": "YouTube ショート・リールのカバーを、動画の好きな場面から見出しテキスト付きで 1080×1920 の PNG・JPG として作成。無料・透かしなし・ブラウザ内処理。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード 0%・動画は端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">登録不要・無料・透かしなし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">動画ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">動画ツール</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">ショートスタジオ</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">動画トリミング</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 ショート変換</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">動画の無音カット</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">動画圧縮</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">動画 → GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">字幕を焼き込む</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">動画結合</span></a><a href="add-music.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.6V6.2l9.6-2v11.2"/><ellipse cx="6.6" cy="17.8" rx="2.6" ry="2.1"/><ellipse cx="16.2" cy="15.6" rx="2.6" ry="2.1"/></svg></span><span class="dd-label">動画に音楽を追加</span></a><a href="mute-video.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L11.4 6v12L7.1 14.4H4z"/><path d="M15.4 9.6l5.2 4.8M20.6 9.6l-5.2 4.8"/></svg></span><span class="dd-label">動画の音声を消す</span></a><a href="video-speed.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8.2 8.2 0 1 1 16 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/><path d="M6.2 14.6l1.5 1M17.8 14.6l-1.5 1"/></svg></span><span class="dd-label">動画の速度調整</span></a><a href="video-thumbnail.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="M4.4 17.2l4.8-4.8 3.4 3.4 3.6-3.6 3.4 3.6"/></svg></span><span class="dd-label">ショートカバー・サムネイル</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">ガイド</a>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../shorts-cover-maker.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/shorts-cover-maker.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="shorts-cover-maker.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>ショートカバー作成</span></p>
+    <h1>ショートカバー・サムネイル作成 — 動画のワンカットから</h1>
+    <p class="lead">ショートの第一印象を決めるカバー画像は、動画の中で一番良い場面のワンカットと短い見出しで十分です。動画を追加し、スライダーで場面を選んで見出しテキストを重ね、9:16（1080×1920）の PNG・JPG で保存しましょう。別の編集ソフトは不要で、ファイルはサーバーに送られません。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+<div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>サムネイル設定</h2>  <div class="field"><div class="two-col"><div><label class="field-label" for="thumb-time">キャプチャする時点（秒）</label><input class="input" id="thumb-time" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div><label class="field-label" for="thumb-format">保存形式</label><select class="select" id="thumb-format"><option value="png" selected>PNG</option><option value="jpg">JPG</option></select></div></div><input class="range" id="thumb-time-range" type="range" min="0" max="1" step="0.01" value="0" aria-label="キャプチャする時点（秒）" style="margin-top:8px"></div>
+  <div class="field"><label class="field-label" for="thumb-title">見出しテキスト（任意）</label><input class="input" id="thumb-title" type="text" maxlength="60" placeholder="例：3秒で終わるショート編集" autocomplete="off"></div>
+  <div class="field"><span class="field-label">見出しの位置</span>
+<div class="chips chips-3" id="title-pos-chips"><button type="button" class="chip" data-pos="top" aria-pressed="true">上</button><button type="button" class="chip" data-pos="center" aria-pressed="false">中央</button><button type="button" class="chip" data-pos="bottom" aria-pressed="false">下</button></div></div>
+  <div class="field"><span class="field-label">見出しの色</span>
+<div class="chips chips-3" id="title-tone-chips"><button type="button" class="chip" data-tone="coral" aria-pressed="true">コーラル</button><button type="button" class="chip" data-tone="amber" aria-pressed="false">アンバー</button><button type="button" class="chip" data-tone="white" aria-pressed="false">ホワイト</button></div></div>
+  <div class="field"><label class="field-label" for="thumb-ratio">出力比率</label><select class="select" id="thumb-ratio"><option value="orig" selected>元の比率</option><option value="9x16">9:16 ショートカバー（1080×1920）</option><option value="16x9">16:9 サムネイル（1280×720）</option></select></div>
+  <div class="field"><div class="summary" id="thumb-summary"></div></div>
+
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>サムネイルを保存</button></div><p class="note">PNG は文字と輪郭がくっきりし、JPG はファイルが軽くなります。スライダーを動かすとその場面がすぐプレビューに表示されます。</p><p class="note format-note" id="format-note"></p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="サムネイルを抜き出したい動画をドラッグ＆ドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>サムネイルを抜き出したい動画をドラッグ＆ドロップ</strong>
+    <span class="hint">MP4・WebM・MOV・M4V — クリックして選択も可能</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv" aria-label="サムネイルを抜き出したい動画をドラッグ＆ドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div><span class="editor-meta" id="editor-meta">-</span></div>
+  <div class="stage-wrap"><canvas id="preview-canvas" class="preview-canvas"></canvas></div>
+  <div class="stage-bar"><button class="btn btn-ghost btn-sm" id="preview-toggle" type="button">▶ プレビュー再生</button><span class="stage-time" id="stage-time">00:00 / 00:00</span></div>
+  <video id="src-video" playsinline hidden></video>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <video class="video-preview" id="result-video" controls playsinline preload="metadata" aria-label="結果の動画プレビュー" hidden></video>
+  <img class="gif-preview" id="result-img" alt="結果画像のプレビュー" hidden>
+
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">次のツールへそのまま送る<small>再アップロードなしで続けて編集</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="shorts-studio.html" data-target="shorts-studio">ショートスタジオ</a><a class="handoff-chip" href="video-trimmer.html" data-target="video-trimmer">動画トリミング</a><a class="handoff-chip" href="video-resizer.html" data-target="video-resizer">9:16 ショート変換</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">動画の無音カット</a><a class="handoff-chip" href="compress-video.html" data-target="compress-video">動画圧縮</a><a class="handoff-chip" href="video-to-gif.html" data-target="video-to-gif">動画 → GIF</a><a class="handoff-chip" href="add-subtitles.html" data-target="add-subtitles">字幕を焼き込む</a><a class="handoff-chip" href="video-merger.html" data-target="video-merger">動画結合</a><a class="handoff-chip" href="add-music.html" data-target="add-music">動画に音楽を追加</a><a class="handoff-chip" href="mute-video.html" data-target="mute-video">動画の音声を消す</a><a class="handoff-chip" href="video-speed.html" data-target="video-speed">動画の速度調整</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section article-body">
+<h2>ショートのカバー画像が大事な理由</h2>
+<p>YouTube ショートや Instagram リールは、フィードや検索結果でまずカバー画像として表示されます。動画の中で表情や動きが一番はっきりした場面を選び、要点の文言を大きく重ねるとクリック率が上がります。9:16（1080×1920）で保存すれば、どこも切れません。</p>
+
+<h2>見出しを重ねる3つのコツ</h2>
+<ul><li>10〜14文字くらいで短く：カバーは小さく表示されるので、言葉が少ないほど読みやすいです。</li><li>上・中央・下の位置を切り替えて、顔を隠さないように置きましょう。</li><li>コーラル・アンバー・ホワイトの中から、映像の色とコントラストが大きい色を選びます。</li></ul>
+
+<h2>カバーを作ったあとは</h2>
+<p>同じ動画でショートを仕上げたいときは「ショートスタジオ」で 9:16 クロップ・フック見出し・字幕・BGM をまとめて重ねられます。結果の下にある「次のツールへ送る」で動画を渡せば、再アップロードは不要です。</p>
+</section>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>カバーにしたい動画を上の領域にドラッグ＆ドロップします。</li><li>スライダーか秒数の入力で場面を選び、見出し・位置・色・比率（9:16 ショートカバー）・形式（PNG/JPG）を決めます。</li><li>「サムネイルを保存」を押すと 1080×1920 のカバー画像が保存されます。</li></ol>
+</section>
+<section class="section article-body ja-detail" lang="ja">
+<h2>ショートカバー作成でよくある質問</h2>
+<p>動画そのものに字幕が焼き込まれている場合、カバー用の見出しと重なって文字が二重に見えることがあります。そのときは見出しの位置を「上」か「下」にずらすと、文字が読みやすくなります。</p>
+<p>カバーは動画を読み込んだまま何度でも作り直せます。スライダーで場面を変え、見出しを直して「サムネイルを保存」を押すだけです。書き出した画像はそのまま YouTube Studio やアプリのカバー変更画面で設定できます。</p>
+</section>
+<section class="section">
+<h2>よくある質問 — ショートカバー作成</h2>
+<div class="faq">
+<details open><summary>YouTube ショートのカバーはどう作りますか？</summary><p>動画を追加してスライダーで場面を選び、見出しテキストを重ね、出力比率を「9:16 ショートカバー（1080×1920）」にします。PNG か JPG でそのまま保存できます。</p></details>
+<details><summary>サムネイルに文字を入れられますか？</summary><p>はい。見出しテキストを入力し、位置（上・中央・下）と色（コーラル・アンバー・ホワイト）を選ぶと、自動で改行されて重なります。</p></details>
+<details><summary>サムネイル作成は無料ですか？透かしは入りますか？</summary><p>無料で、透かし・登録・回数制限はありません。ファイルはブラウザ内だけで処理されます。</p></details>
+<details><summary>1080×1920 以外の比率もできますか？</summary><p>はい。元の比率と 16:9 サムネイル（1280×720）も選べるので、ブログや動画サイトのサムネイルにも使えます。</p></details>
+<details><summary>PNG と JPG はどちらが良いですか？</summary><p>文字がくっきりする PNG が画質面で有利で、ファイルを軽くしたいなら JPG を選びます。</p></details>
+<details><summary>カバー画像に映る文字が二重になっていませんか？</summary><p>動画そのものに字幕が焼き込まれている場合、その字幕とカバー用の見出しが重なることがあります。見出しの位置を「上」か「下」にずらすと読みやすくなります。</p></details>
+<details><summary>カバーを作り直すたびに最初からやり直しですか？</summary><p>いいえ。動画を読み込んだままスライダーで場面を変え、見出しを直して何度でも保存し直せます。気に入る 1 枚ができるまで繰り返してください。</p></details>
+</div>
+</section>
+<section class="section">
+<h2>続けて読む</h2>
+<div class="combo-grid"><a class="combo-card" href="video-thumbnail.html"><strong>ショートカバー・サムネイルツール</strong><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="shorts-studio.html"><strong>ショートスタジオ</strong><span class="combo-go">ツールを開く →</span></a><a class="combo-card" href="guide-shorts-editing.html"><strong>ショート編集ガイド</strong><span class="combo-go">ツールを開く →</span></a></div>
+</section>
+<section class="sister" aria-label="姉妹サイト">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。ClipFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div><a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>MP3Feather — 無料の音声ツール14種</h2><p>MP3 カット・変換・結合・圧縮・無音除去・エフェクト・タグ編集・10バンドEQまで14種。動画から取り出した音声もブラウザ内ですぐ整えられます。</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/ja/" target="_blank" rel="noopener noreferrer">MP3Feather を開く ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>動画・ショートツール</small></a><p>ブラウザだけで動く無料の動画・ショートツール12種。登録も透かしもサーバー送信もありません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">動画ツール</p><nav class="foot-links" aria-label="動画ツール"><a href="shorts-studio.html">ショートスタジオ</a><a href="video-trimmer.html">動画トリミング</a><a href="video-resizer.html">9:16 ショート変換</a><a href="remove-silence.html">動画の無音カット</a><a href="compress-video.html">動画圧縮</a><a href="video-to-gif.html">動画 → GIF</a><a href="add-subtitles.html">字幕を焼き込む</a><a href="video-merger.html">動画結合</a><a href="add-music.html">動画に音楽を追加</a><a href="mute-video.html">動画の音声を消す</a><a href="video-speed.html">動画の速度調整</a><a href="video-thumbnail.html">ショートカバー・サムネイル</a></nav></div><div><p class="foot-title">ガイド</p><nav class="foot-links" aria-label="ガイド"><a href="guides.html">動画・ショートガイド</a><a href="guide-shorts-editing.html">ショート編集ガイド</a><a href="guide-video-compression.html">動画容量を減らすガイド</a><a href="guide-subtitles.html">動画の字幕焼き込みガイド</a></nav></div><div><p class="foot-title">人気の作業</p><nav class="foot-links" aria-label="人気の作業"><a href="mov-to-mp4.html">MOV を MP4 に変換</a><a href="webm-to-mp4.html">WebM を MP4 に変換</a><a href="video-compressor-discord.html">Discord 動画の容量削減</a><a href="shorts-cover-maker.html">ショートカバー作成</a><a href="auto-captions-guide.html">自動字幕の作り方</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/ja/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../shorts-cover-maker.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/shorts-cover-maker.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="shorts-cover-maker.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/video-thumbnail.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

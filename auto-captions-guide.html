@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-XyomXHvHY6sTG9FHWzDbBaAOw5IilIQN5/tKT1rc2TY=&#x27; &#x27;sha256-tQDmCoK6cLDiGb05QJWX2XtSeXfRbFT7BtjYt/A1IFM=&#x27; &#x27;sha256-cFw+rBMtqwAZEZW/ypIMxt2FwtkwiJJYc664D8j1uDk=&#x27; &#x27;sha256-0ZzMXjkIEGRxcwy6IbggKAzyurVKAYvKrcWD+pOK8w8=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기 (2026) | ClipFeather</title>
+<meta name="description" content="쇼츠·릴스 자막을 무료로 빠르게 넣는 방법을 정리했습니다. SRT 타임코드·한 줄 입력·6가지 스타일·세이프존 배치까지 브라우저에서 처리하는 순서를 안내합니다.">
+<link rel="canonical" href="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/auto-captions-guide.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/auto-captions-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<meta name="theme-color" content="#0b1c36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClipFeather">
+<meta property="og:title" content="자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기 (2026) | ClipFeather">
+<meta property="og:description" content="쇼츠·릴스 자막을 무료로 빠르게 넣는 방법을 정리했습니다. SRT 타임코드·한 줄 입력·6가지 스타일·세이프존 배치까지 브라우저에서 처리하는 순서를 안내합니다.">
+<meta property="og:url" content="https://doowoki1.github.io/clip-feather/auto-captions-guide.html">
+<meta property="og:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipFeather — 영상·쇼츠 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기 (2026) | ClipFeather">
+<meta name="twitter:description" content="쇼츠·릴스 자막을 무료로 빠르게 넣는 방법을 정리했습니다. SRT 타임코드·한 줄 입력·6가지 스타일·세이프존 배치까지 브라우저에서 처리하는 순서를 안내합니다.">
+<meta name="twitter:image" content="https://doowoki1.github.io/clip-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기",
+  "description": "쇼츠·릴스 자막을 무료로 빠르게 넣는 방법을 정리했습니다. SRT 타임코드·한 줄 입력·6가지 스타일·세이프존 배치까지 브라우저에서 처리하는 순서를 안내합니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://doowoki1.github.io/clip-feather/auto-captions-guide.html"
+  },
+  "image": "https://doowoki1.github.io/clip-feather/assets/og.png",
+  "articleSection": "영상·쇼츠 가이드"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "음성을 자동으로 받아쓰기까지 해 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ClipFeather 자막 도구는 준비한 자막(SRT·텍스트)을 영상에 새겨 넣는 데 집중합니다. 음성 받아쓰기는 유튜브 스튜디오 등에서 받은 자막을 SRT로 내려받아 붙여넣거나, 대본을 한 줄씩 입력해 쓰세요. 브라우저 내 자동 받아쓰기(Whisper)는 추후 검토 중입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자막 스타일은 몇 가지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "어두운 박스, 외곽선, 강조 바, 반투명 박스(글래스), 네온 글로우, 키워드 강조(카라오케) 6종입니다. 글자 크기도 작게·보통·크게 고를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자막 파일 없이도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 자막 칸에 한 줄에 한 문장씩 적으면 영상 길이에 맞춰 자동으로 균등 배분됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자막이 새겨진 영상은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료이고 워터마크가 없습니다. 자막은 영상에 직접 새겨지므로 어떤 플랫폼에 올려도 그대로 보입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상과 자막이 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 자막 합성과 인코딩은 모두 브라우저 안에서만 실행됩니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기 (2026) | ClipFeather",
+  "description": "쇼츠·릴스 자막을 무료로 빠르게 넣는 방법을 정리했습니다. SRT 타임코드·한 줄 입력·6가지 스타일·세이프존 배치까지 브라우저에서 처리하는 순서를 안내합니다.",
+  "url": "https://doowoki1.github.io/clip-feather/auto-captions-guide.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ClipFeather",
+    "url": "https://doowoki1.github.io/clip-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClipFeather",
+      "item": "https://doowoki1.github.io/clip-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "자동 자막 만드는 방법",
+      "item": "https://doowoki1.github.io/clip-feather/auto-captions-guide.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 업로드 0% · 영상이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">가입 없음 · 무료 · 워터마크 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">ImgFeather ↗</a><span class="dot opt-hide" aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/" rel="noopener">MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>영상·쇼츠 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">영상 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">영상 도구</p><div class="dd-grid"><a href="shorts-studio.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.4 9.6v4.8l4.1-2.4z"/><path d="M2.2 8.2v7.6M21.8 8.2v7.6" opacity=".5"/></svg></span><span class="dd-label">쇼츠 스튜디오</span></a><a href="video-trimmer.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.6" r="2.3"/><circle cx="6.6" cy="17.4" r="2.3"/><path d="M8.5 8.1 19.5 17.6M19.5 6.4 8.5 15.9"/></svg></span><span class="dd-label">영상 자르기</span></a><a href="video-resizer.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1.4" opacity=".55"/></svg></span><span class="dd-label">9:16 쇼츠 변환</span></a><a href="remove-silence.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M5.6 7v10M8.2 11v2"/><path d="M15.8 11v2M18.4 7v10M21 10v4"/><path d="M12 4.5v4M12 15.5v4"/></svg></span><span class="dd-label">영상 무음 제거</span></a><a href="compress-video.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.2 12h2.6M13.2 12h2.6"/><path d="M10.8 12 9 10.2M10.8 12 9 13.8M13.2 12l1.8-1.8M13.2 12l1.8 1.8"/></svg></span><span class="dd-label">영상 용량 압축</span></a><a href="video-to-gif.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.2 9h3v2.2h-3zM6.2 13h3v2.2h-3z" opacity=".5"/><path d="M11.8 9.2v5.6l4.8-2.8z"/></svg></span><span class="dd-label">동영상 → GIF</span></a><a href="add-subtitles.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="M6.6 14.6h5M13.6 14.6h3.8"/><path d="M6.6 10.2h10.8" opacity=".5"/></svg></span><span class="dd-label">자막 입히기</span></a><a href="video-merger.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 12l-2.5 2.5a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.5-2.5a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">영상 합치기</span></a><a href="add-music.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.6V6.2l9.6-2v11.2"/><ellipse cx="6.6" cy="17.8" rx="2.6" ry="2.1"/><ellipse cx="16.2" cy="15.6" rx="2.6" ry="2.1"/></svg></span><span class="dd-label">동영상에 음악 넣기</span></a><a href="mute-video.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L11.4 6v12L7.1 14.4H4z"/><path d="M15.4 9.6l5.2 4.8M20.6 9.6l-5.2 4.8"/></svg></span><span class="dd-label">동영상 소리 제거</span></a><a href="video-speed.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8.2 8.2 0 1 1 16 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/><path d="M6.2 14.6l1.5 1M17.8 14.6l-1.5 1"/></svg></span><span class="dd-label">동영상 속도 조절</span></a><a href="video-thumbnail.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.4" cy="9.4" r="1.5"/><path d="M4.4 17.2l4.8-4.8 3.4 3.4 3.6-3.6 3.4 3.6"/></svg></span><span class="dd-label">쇼츠 커버·썸네일</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">가이드</a>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="auto-captions-guide.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/auto-captions-guide.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/auto-captions-guide.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ClipFeather</a> › <span>자동 자막 만드는 방법</span></p>
+    <h1>자동 자막 만드는 방법 — 무료로 쇼츠 자막 입히기</h1>
+    <p class="lead">쇼츠와 릴스는 소리를 끄고 보는 사람이 많아 자막이 사실상 필수입니다. 이 가이드에서는 자막을 준비하는 세 가지 방법과, 타임코드에 맞춰 영상에 자막을 새겨 넣는 무료 도구 사용 순서를 정리합니다. 모든 과정은 브라우저에서 무료로, 업로드 없이 진행됩니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+<section class="section article-body">
+<h2>자막을 준비하는 세 가지 방법</h2>
+<p>첫째, 유튜브 스튜디오·자동 자막 서비스에서 받은 SRT 파일을 그대로 붙여넣는 방법입니다. 둘째, 대본을 한 줄에 한 문장씩 자막 칸에 적으면 영상 길이에 맞춰 균등하게 나뉩니다. 셋째, 이미 만든 영상의 대사를 직접 받아 적어 SRT처럼 타임코드를 적는 방법입니다.</p>
+
+<h2>타임코드(SRT) 형식 예시</h2>
+<p>SRT는 번호, 시작·종료 시각, 문장 순서로 두 줄씩 띄워 적습니다. 시각은 시:분:초,밀리초 형식이고 화살표(-->)로 시작과 끝을 구분합니다. 예: 1 / 00:00:00,200 --> 00:00:01,800 / 첫 번째 자막</p>
+<p>ClipFeather 자막 도구는 이 형식을 그대로 읽어 각 문장을 지정한 시점에 표시합니다. 타임코드가 없는 텍스트만 넣으면 영상 길이를 줄 수만큼 나눠 자동으로 배분합니다.</p>
+
+<h2>쇼츠에서 잘 보이는 자막 스타일</h2>
+<ul><li>어두운 박스·반투명 박스: 밝은 영상 위에서도 글자가 또렷합니다.</li><li>외곽선: 배경을 가리지 않아 인물·풍경 위에 자연스럽게 얹힙니다.</li><li>강조 바·네온 글로우: 핵심 문장을 눈에 띄게 만들고 싶을 때.</li><li>키워드 강조(카라오케): 말하는 단어를 실시간으로 밝게 표시해 시선을 붙잡습니다.</li></ul>
+
+<h2>세이프존 배치와 저장 순서</h2>
+<p>쇼츠 하단에는 좋아요·댓글·공유 버튼이 겹치므로 자막을 너무 아래에 두면 가려집니다. '하단 세이프존'은 그 버튼 위 안전 영역에 자막을 배치합니다. 영상을 올리고 자막을 붙여넣은 뒤 스타일·위치·비율(9:16)을 고르고 미리보기로 확인한 다음 '자막 입히기'를 누르면 됩니다.</p>
+</section>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>'자막 입히기' 또는 '쇼츠 스튜디오'를 여세요.</li><li>영상을 올리고 SRT를 붙여넣거나 한 줄에 한 문장씩 자막을 입력합니다.</li><li>스타일·위치·비율을 고르고 미리보기로 확인한 뒤 저장합니다.</li></ol>
+</section>
+<section class="section">
+<h2>자주 묻는 질문 — 자동 자막 만드는 방법</h2>
+<div class="faq">
+<details open><summary>음성을 자동으로 받아쓰기까지 해 주나요?</summary><p>ClipFeather 자막 도구는 준비한 자막(SRT·텍스트)을 영상에 새겨 넣는 데 집중합니다. 음성 받아쓰기는 유튜브 스튜디오 등에서 받은 자막을 SRT로 내려받아 붙여넣거나, 대본을 한 줄씩 입력해 쓰세요. 브라우저 내 자동 받아쓰기(Whisper)는 추후 검토 중입니다.</p></details>
+<details><summary>자막 스타일은 몇 가지인가요?</summary><p>어두운 박스, 외곽선, 강조 바, 반투명 박스(글래스), 네온 글로우, 키워드 강조(카라오케) 6종입니다. 글자 크기도 작게·보통·크게 고를 수 있습니다.</p></details>
+<details><summary>자막 파일 없이도 되나요?</summary><p>네. 자막 칸에 한 줄에 한 문장씩 적으면 영상 길이에 맞춰 자동으로 균등 배분됩니다.</p></details>
+<details><summary>자막이 새겨진 영상은 무료인가요?</summary><p>무료이고 워터마크가 없습니다. 자막은 영상에 직접 새겨지므로 어떤 플랫폼에 올려도 그대로 보입니다.</p></details>
+<details><summary>영상과 자막이 서버로 전송되나요?</summary><p>아니요. 자막 합성과 인코딩은 모두 브라우저 안에서만 실행됩니다.</p></details>
+</div>
+</section>
+<section class="section">
+<h2>이어서 읽기</h2>
+<div class="combo-grid"><a class="combo-card" href="add-subtitles.html"><strong>자막 입히기 도구</strong><span class="combo-go">도구 열기 →</span></a><a class="combo-card" href="shorts-studio.html"><strong>쇼츠 스튜디오</strong><span class="combo-go">도구 열기 →</span></a><a class="combo-card" href="guide-subtitles.html"><strong>동영상 자막 입히기 가이드</strong><span class="combo-go">도구 열기 →</span></a></div>
+</section>
+<section class="sister" aria-label="자매 사이트">
+<div class="sister-card sister-card-img"><div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC부터 PDF 합치기·압축·서명·OCR까지 29종. ClipFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div><a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a></div>
+<div class="sister-card sister-card-mp3"><div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>MP3Feather — 무료 오디오 도구 14종</h2><p>MP3 자르기·변환·합치기·압축·무음 제거·이펙트·태그 편집·10밴드 EQ까지 14종. 동영상에서 뽑은 소리도 브라우저 안에서 바로 다듬습니다.</p></div><a class="btn" href="https://doowoki1.github.io/audio-feather/" target="_blank" rel="noopener noreferrer">MP3Feather 열기 ↗</a></div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffd08a" stroke="none"><rect x="11.6" y="14.4" width="11" height="7.8" rx="2"/></g><path d="M15.4 16.3v4l3.5-2z" fill="#0b1c36" stroke="none"/></svg></span>ClipFeather <small>영상·쇼츠 도구</small></a><p>브라우저에서만 실행되는 무료 영상·쇼츠 도구 12종. 가입도 워터마크도 서버 업로드도 없습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">영상 도구</p><nav class="foot-links" aria-label="영상 도구"><a href="shorts-studio.html">쇼츠 스튜디오</a><a href="video-trimmer.html">영상 자르기</a><a href="video-resizer.html">9:16 쇼츠 변환</a><a href="remove-silence.html">영상 무음 제거</a><a href="compress-video.html">영상 용량 압축</a><a href="video-to-gif.html">동영상 → GIF</a><a href="add-subtitles.html">자막 입히기</a><a href="video-merger.html">영상 합치기</a><a href="add-music.html">동영상에 음악 넣기</a><a href="mute-video.html">동영상 소리 제거</a><a href="video-speed.html">동영상 속도 조절</a><a href="video-thumbnail.html">쇼츠 커버·썸네일</a></nav></div><div><p class="foot-title">가이드</p><nav class="foot-links" aria-label="가이드"><a href="guides.html">영상·쇼츠 가이드</a><a href="guide-shorts-editing.html">쇼츠 편집 가이드</a><a href="guide-video-compression.html">영상 용량 줄이기 가이드</a><a href="guide-subtitles.html">동영상 자막 입히기 가이드</a></nav></div><div><p class="foot-title">인기 작업</p><nav class="foot-links" aria-label="인기 작업"><a href="mov-to-mp4.html">MOV를 MP4로 변환</a><a href="webm-to-mp4.html">WebM을 MP4로 변환</a><a href="video-compressor-discord.html">디스코드 영상 용량 줄이기</a><a href="shorts-cover-maker.html">쇼츠 커버 만들기</a><a href="auto-captions-guide.html">자동 자막 만드는 방법</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a><span aria-hidden="true">·</span><a href="https://doowoki1.github.io/audio-feather/" rel="noopener">MP3Feather (doowoki1.github.io/audio-feather) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="auto-captions-guide.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/auto-captions-guide.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/auto-captions-guide.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 ClipFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
