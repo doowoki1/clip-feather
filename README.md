@@ -67,3 +67,7 @@ python3 -m http.server 8140 --directory clip-feather
 # http://127.0.0.1:8140/
 ```
 빌드 산출물은 정적 파일이므로 별도 빌드가 필요 없습니다. 페이지를 다시 생성하려면 저장소 밖의 `work/clip-feather-build/build.py`(ko/en/ja 데이터는 `data_site.py`·`data_tools.py`·`data_seo.py`)를 실행합니다. `build.py`는 `assets/i18n.js`를 평문으로 다시 쓰므로, 빌드 후에는 `work/js-originals/` 백업을 갱신하고 `work/js-tools/reapply_clip_feather.py`로 난독화·도메인 가드를 다시 적용하세요.
+
+## 소유확인 (Search Console / 네이버)
+
+홈 3개 언어 `<head>`에 주석 처리된 `google-site-verification` / `naver-site-verification` 메타태그 자리가 있습니다. 코드 발급 후 content 값을 넣고 주석을 푼 뒤 사이트맵을 제출하세요.
