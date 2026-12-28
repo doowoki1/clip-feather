@@ -665,6 +665,8 @@ p { margin: 0 0 12px; }
 .tone-10 { background: linear-gradient(135deg, #334155, #94a3b8); }
 .tone-11 { background: linear-gradient(135deg, #0f766e, #2dd4bf); }
 .tone-12 { background: linear-gradient(135deg, #b45309, #fbbf24); }
+.tone-13 { background: linear-gradient(135deg, #6d28d9, #c084fc); }
+.tone-14 { background: linear-gradient(135deg, #be185d, #fb7185); }
 .file-mini { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .file-mini-name { flex: 1 1 110px; min-width: 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }

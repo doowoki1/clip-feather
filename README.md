@@ -1,6 +1,6 @@
 # ClipFeather 🎬
 
-**가입·워터마크·서버 업로드 없는 100% 브라우저 영상·쇼츠 스튜디오 — 무료 영상 도구 12종.**
+**가입·워터마크·서버 업로드 없는 100% 브라우저 영상·쇼츠 스튜디오 — 무료 영상 도구 14종.**
 `<video>` 디코딩 + `<canvas>` 프레임 그리기 + `VideoEncoder`(WebCodecs)·`MediaRecorder` 인코딩 + `Web Audio` 믹싱을 조합해, 파일을 서버로 보내지 않고 기기 안에서 자르기·변환·합성·인코딩합니다.
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/) · [MP3Feather (doowoki1.github.io/audio-feather)](https://doowoki1.github.io/audio-feather/)와 같은 방식(정적 HTML, 서버 0)입니다.
 
@@ -8,7 +8,7 @@
 - 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 - 브랜드: 딥 슬레이트·네이비 + 비비드 코랄/앰버, 첫 화면 왼쪽 글자(프라이버시 배지·헤드라인·CTA) + 오른쪽 9:16 쇼츠 프리뷰 모형 카드
 
-## 도구 12종
+## 도구 14종
 
 | # | 도구 | 경로 | 핵심 기능 |
 |---|------|------|-----------|
@@ -24,6 +24,8 @@
 | ⑩ | 동영상 소리 제거 | `mute-video.html` | 원클릭 오디오 트랙 제거 내보내기(해상도·화면 유지) |
 | ⑪ | 동영상 속도 조절 | `video-speed.html` | 슬로우모션 `0.25×` ~ 배속 `4×`(슬라이더 + 빠른 배속) · 오디오 유지/음소거 선택 · 실제 속도 미리보기 |
 | ⑫ | 쇼츠 커버·썸네일 | `video-thumbnail.html` | 원하는 프레임(슬라이더/초 입력) 캡처 · 선택적 제목 텍스트(위치·색상) · 원본/9:16(1080×1920)/16:9(1280×720) · PNG/JPG 저장 |
+| ⑬ | 동영상 좌우반전 | `flip-video.html` | 좌우반전·상하반전(+90°/180° 회전 모드) · 실시간 미리보기 · 좌우반전 시 스테레오 채널 교환 · 소리 유지 |
+| ⑭ | 동영상 회전 | `rotate-video.html` | 90° 시계/반시계·180° 회전(+좌우/상하반전 모드) · 실시간 미리보기 · 소리 유지 |
 
 ### 렌더링 파이프라인
 - 모든 영상 도구는 **HTML5 `<video>` + `<canvas>` + `Web Audio API`** 로 프레임을 만들고, 두 가지 인코더 중 가능한 것을 자동으로 고릅니다.
@@ -33,26 +35,26 @@
 - BGM(`assets/bgm.js`)은 Web Audio로 즉시 합성하는 무료 음원 **8종**(잔잔한 피아노·로파이·신나는 비트·웅장한 시네마틱·고요한 앰비언트·발랄한 마림바·힙합 붐뱁·레트로 게임)이라 외부 파일을 내려받지 않습니다.
 
 ### 도구 간 바로 보내기
-- 결과 패널 아래 **"다음 작업으로 바로 보내기"** 칩(현재 도구 제외 11개)이 표시됩니다.
+- 결과 패널 아래 **"다음 작업으로 바로 보내기"** 칩(현재 도구 제외 13개)이 표시됩니다.
 - 결과 영상을 브라우저 로컬 **IndexedDB(`cf_handoff`)** 에 임시 보관(최대 1시간, 사용 즉시 삭제)하고 다음 도구 페이지로 `?h=<id>`로 넘겨 자동으로 엽니다. IndexedDB를 쓸 수 없으면 `sessionStorage`로 대체합니다. 파일은 어떤 서버로도 전송되지 않습니다.
 
 ## SEO · 다국어 · 가이드
-- `/`(ko), `/en/`(en), `/ja/`(ja) 각 **25페이지**(홈 + 도구 12 + `privacy`·`terms`·`contact` + 키워드 랜딩 5 + `guides.html` 허브 + 가이드 3편) = **75페이지** + `404.html`, `sitemap.xml`(75 URL, `<lastmod>2026-12-19</lastmod>`), `robots.txt`, `manifest.webmanifest`.
+- `/`(ko), `/en/`(en), `/ja/`(ja) 각 **27페이지**(홈 + 도구 14 + `privacy`·`terms`·`contact` + 키워드 랜딩 5 + `guides.html` 허브 + 가이드 3편) = **81페이지** + `404.html`, `sitemap.xml`(81 URL, `<lastmod>2026-12-19</lastmod>`), `robots.txt`, `manifest.webmanifest`.
 - **키워드 랜딩 5종**(엔진 연결): `mov-to-mp4.html`, `webm-to-mp4.html`(변환기 내장), `video-compressor-discord.html`(압축기 + `data-preset="discord10"`), `shorts-cover-maker.html`(썸네일 도구 내장), `auto-captions-guide.html`(Article 가이드).
 - **가이드 허브 `guides.html` + 가이드 3편**: `guide-shorts-editing.html`, `guide-video-compression.html`, `guide-subtitles.html` (`Article` + `FAQPage` + `BreadcrumbList` JSON-LD).
 - 도구 페이지마다 고유 `FAQPage`(ko/en 5문항, ja 7문항) + `SoftwareApplication` + `BreadcrumbList` JSON-LD, 홈은 `FAQPage` + `WebSite` + `BreadcrumbList`.
-- **일본어(`/ja/`) 보강**: 모든 페이지에 일본어 전용 FAQ·상세 해설을 추가해, 25페이지 전부 일본어 본문 글자 수가 한국어 본문 글자 수 이상(1.09~1.33배)입니다.
+- **일본어(`/ja/`) 보강**: 모든 페이지에 일본어 전용 FAQ·상세 해설을 추가해, 27페이지 전부 일본어 본문 글자 수가 한국어 본문 글자 수 이상(1.09~1.33배)입니다.
 - 모든 페이지 머리에 CSP 메타: `default-src 'none'; script-src 'self' 'sha256-…'(JSON-LD 해시); …` — `'unsafe-eval'` 없음, 인라인 스크립트는 JSON-LD 해시만, 외부 요청 0건.
-- 자체 제작 JS 18종은 허용 도메인 가드 + 난독화·압축 번들로 배포합니다(원본은 저장소 밖 `work/js-originals/clip-feather/`). `vendor/mp4-muxer.js`는 MIT 라이선스 원문 그대로 동봉합니다(`vendor/mp4-muxer.LICENSE.txt`).
+- 자체 제작 JS 19종은 허용 도메인 가드 + 난독화·압축 번들로 배포합니다(원본은 저장소 밖 `work/js-originals/clip-feather/`). `vendor/mp4-muxer.js`는 MIT 라이선스 원문 그대로 동봉합니다(`vendor/mp4-muxer.LICENSE.txt`).
 
 ## 구조
 ```
-index.html · en/ · ja/         정적 페이지 75장 + 404.html
+index.html · en/ · ja/         정적 페이지 81장 + 404.html
 assets/style.css               공통 스타일 (딥 네이비 + 코랄/앰버)
 assets/engine.js               영상 엔진(i18n, 로딩, 그리기, 자막 6종 스타일, renderTimeline, WebCodecs 고속 MP4, handoff)
 assets/bgm.js                  내장 BGM 합성기 8종
 assets/gif.js                  GIF89a 인코더 (median-cut + LZW)
-assets/shorts-studio.js …      도구별 스크립트 12종 + convert-mp4.js(랜딩 변환기)
+assets/shorts-studio.js …      도구별 스크립트 13종(뒤집기·회전 공용 flip-rotate.js 포함) + convert-mp4.js(랜딩 변환기)
 assets/site.js                 헤더 메뉴 · 이메일 복사
 vendor/mp4-muxer.js            로컬 MP4 먹서(번들, 외부 CDN 0)
 assets/og.png (1200×630) · favicon.svg · icon-192/512.png · apple-touch-icon.png

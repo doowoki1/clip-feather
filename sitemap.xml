@@ -750,4 +750,64 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/flip-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/en/flip-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/ja/flip-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/flip-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/flip-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/rotate-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/en/rotate-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/clip-feather/ja/rotate-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/clip-feather/en/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/clip-feather/ja/rotate-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/clip-feather/rotate-video.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
