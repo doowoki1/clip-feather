@@ -1,6 +1,6 @@
 # ClipFeather 🎬
 
-**가입·워터마크·서버 전송 없는 100% 브라우저 영상·쇼츠 스튜디오 — 무료 영상 도구 14종.**
+**로그인·워터마크·서버 전송 없는 100% 브라우저 영상·쇼츠 스튜디오 — 무료 영상 도구 14종.**
 `<video>` 디코딩 + `<canvas>` 프레임 그리기 + `VideoEncoder`(WebCodecs)·`MediaRecorder` 인코딩 + `Web Audio` 믹싱을 조합해, 파일을 서버로 보내지 않고 기기 안에서 자르기·변환·합성·인코딩합니다.
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/) · [MP3Feather (mp3feather.com)](https://mp3feather.com/)와 같은 방식(정적 HTML, 서버 0)입니다.
 
