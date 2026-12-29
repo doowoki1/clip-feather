@@ -5,7 +5,7 @@
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/) · [MP3Feather (mp3feather.com)](https://mp3feather.com/)와 같은 방식(정적 HTML, 서버 0)입니다.
 
 - 라이브: https://clipfeather.com/
-- 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
+- 문의 · 광고 · 제휴: 문의 양식 (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 - 브랜드: 딥 슬레이트·네이비 + 비비드 코랄/앰버, 첫 화면 왼쪽 글자(프라이버시 배지·헤드라인·CTA) + 오른쪽 9:16 쇼츠 프리뷰 모형 카드
 
 ## 도구 14종
