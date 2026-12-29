@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src 'self' 'sha256-O8jnkfUEOmP/fOjIxMjknIwS2ZsvEN/B1Y7ZSatpE78=' 'sha256-gzsEBdHvhnMZ4Bn2qimLO/A2ym3FK4UucFY1PVbcVno=' 'sha256-sqEYX/P9U73em/YLGq6fomMvK9T6mFCajWkPhcgLONI=' 'sha256-L3UqZYHqsx9nmfYyy3DMSJhFDxCfawCzdtzCG0wXXXw=';self&#x27; &#x27;sha256-O8jnkfUEOmP/fOjIxMjknIwS2ZsvEN/B1Y7ZSatpE78=&#x27; &#x27;sha256-gzsEBdHvhnMZ4Bn2qimLO/A2ym3FK4UucFY1PVbcVno=&#x27; &#x27;sha256-sqEYX/P9U73em/YLGq6fomMvK9T6mFCajWkPhcgLONI=&#x27; &#x27;sha256-L3UqZYHqsx9nmfYyy3DMSJhFDxCfawCzdtzCG0wXXXw=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-O8jnkfUEOmP/fOjIxMjknIwS2ZsvEN/B1Y7ZSatpE78=&#x27; &#x27;sha256-wHcC3m+7yZFrP6JONDFimOEtxKy3utE5q927SO3Om8Y=&#x27; &#x27;sha256-sqEYX/P9U73em/YLGq6fomMvK9T6mFCajWkPhcgLONI=&#x27; &#x27;sha256-rSH6VwWlcfmg+ehNer87ojp8aKop7fI+6Cz8m2gXqTA=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>디스코드 영상 용량 줄이기 — 10MB·20MB 무료 압축 (브라우저) | ClipFeather</title>
 <meta name="description" content="디스코드 10MB 제한에 맞춰 영상을 무료로 압축합니다. 길이에 맞춰 비트레이트를 계산해 용량을 줄이고 서버 전송 없이 브라우저에서 처리.">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="ko" href="https://clipfeather.com/video-compressor-discord.html">
 <link rel="alternate" hreflang="en" href="https://clipfeather.com/en/video-compressor-discord.html">
 <link rel="alternate" hreflang="ja" href="https://clipfeather.com/ja/video-compressor-discord.html">
-<link rel="alternate" hreflang="x-default" href="https://clipfeather.com/video-compressor-discord.html">
+<link rel="alternate" hreflang="x-default" href="https://clipfeather.com/en/video-compressor-discord.html">
 <meta name="theme-color" content="#0b1c36">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClipFeather">
@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://clipfeather.com/assets/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,7 +130,7 @@
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "USD"
+    "priceCurrency": "KRW"
   },
   "publisher": {
     "@type": "Organization",
@@ -252,6 +252,7 @@
 </footer>
 <script defer src="vendor/mp4-muxer.js"></script>
 <script defer src="assets/i18n.js"></script>
+<script defer src="assets/i18n-extra.js"></script>
 <script defer src="assets/engine.js"></script>
 <script defer src="assets/compress-video.js"></script>
 <script defer src="assets/site.js"></script>

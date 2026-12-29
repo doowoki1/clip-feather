@@ -647,7 +647,7 @@ p { margin: 0 0 12px; }
 }
 .foot-brand p { margin: 12px 0 0; color: #b0c2da; font-size: 13px; line-height: 1.62; }
 .foot-cols { display: flex; gap: 28px; flex-wrap: wrap; }
-.foot-title { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #93a9c9; }
+.foot-title { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #a9bdd8; }
 .foot-links { display: flex; gap: 8px 16px; flex-wrap: wrap; max-width: 560px; }
 .foot-links a { font-size: 13px; }
 .foot-legal { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); max-width: none; }
@@ -676,7 +676,7 @@ p { margin: 0 0 12px; }
   transition: transform .15s, border-color .15s, box-shadow .15s;
 }
 .guide-card:hover { transform: translateY(-2px); border-color: var(--brand-line); box-shadow: var(--shadow-lift); color: var(--ink); }
-.guide-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--coral-2); text-transform: uppercase; }
+.guide-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #c2410c; text-transform: uppercase; }
 .guide-card strong { font-size: 16.5px; letter-spacing: -.02em; line-height: 1.35; }
 .guide-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
 .guide-card .combo-go { font-size: 12px; font-weight: 700; color: var(--brand-2); }
@@ -753,4 +753,29 @@ input[type="range"] { min-height:44px; }
   .feather-card { padding: 18px; gap: 12px; }
   .feather-body { flex-basis: 100%; }
   .feather-btn { width: 100%; }
+}
+
+
+/* ── 2026-12-29 모바일 UX: 헤더 1줄 압축 · 도구 페이지 업로드 우선 순서 ── */
+@media (max-width: 640px) {
+  .topline { display: none; }
+  .site-header .nav-bar { flex-wrap: nowrap; min-height: 48px; padding: 6px 14px; gap: 4px 8px; }
+  .site-header .brand { font-size: 16px; gap: 6px; }
+  .site-header .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
+  .site-header .nav-links { margin-left: 0; gap: 0; }
+  .site-header .nav-link { display: none; }
+  .site-header .nav-dd-btn { font-size: 13px; padding: 6px 8px; gap: 4px; border-radius: 9px; }
+  .site-header .brand small { display: none; }
+  .site-header .lang-switch { padding: 2px; }
+  .site-header .lang-link { padding: 4px 8px; font-size: 12px; }
+  .dd-menu { position: fixed; left: 12px; right: 12px; top: 54px; width: auto; max-height: calc(100vh - 70px); overflow-y: auto; }
+  .dd-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+  .tool-layout { display: flex; flex-direction: column; gap: 16px; }
+  .tool-layout > .stack { display: contents; }
+  .tool-layout > .stack > * { order: 4; }
+  .tool-layout > .stack > :first-child { order: 1; }
+  .tool-layout > .stack > .status { order: 2; }
+  .tool-layout > .side { order: 3; }
 }
