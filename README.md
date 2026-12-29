@@ -2,9 +2,9 @@
 
 **가입·워터마크·서버 업로드 없는 100% 브라우저 영상·쇼츠 스튜디오 — 무료 영상 도구 14종.**
 `<video>` 디코딩 + `<canvas>` 프레임 그리기 + `VideoEncoder`(WebCodecs)·`MediaRecorder` 인코딩 + `Web Audio` 믹싱을 조합해, 파일을 서버로 보내지 않고 기기 안에서 자르기·변환·합성·인코딩합니다.
-자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/) · [MP3Feather (doowoki1.github.io/audio-feather)](https://doowoki1.github.io/audio-feather/)와 같은 방식(정적 HTML, 서버 0)입니다.
+자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/) · [MP3Feather (mp3feather.com)](https://mp3feather.com/)와 같은 방식(정적 HTML, 서버 0)입니다.
 
-- 라이브: https://doowoki1.github.io/clip-feather/
+- 라이브: https://clipfeather.com/
 - 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 - 브랜드: 딥 슬레이트·네이비 + 비비드 코랄/앰버, 첫 화면 왼쪽 글자(프라이버시 배지·헤드라인·CTA) + 오른쪽 9:16 쇼츠 프리뷰 모형 카드
 

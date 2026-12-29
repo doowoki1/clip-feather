@@ -7,4 +7,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://doowoki1.github.io/clip-feather/sitemap.xml
+Sitemap: https://clipfeather.com/sitemap.xml
